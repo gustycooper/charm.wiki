@@ -1,9 +1,3 @@
-<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
-
-<p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
-
-
-
 # Chemu - Charm Computer Emulator
 
 Chemu is a computer emulator that executes Charm binaries. Charm binaries are created by assembling Charm assembly code with Chasm. For example, the command

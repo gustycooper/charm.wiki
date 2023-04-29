@@ -1,6 +1,3 @@
-<p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 0; WARNINGs: 0; ALERTS: 1.</p>
-<ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
-
 <p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
 
 <p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
@@ -52,7 +49,8 @@ Once `chemun/chemut` is running, you control the execution of your using Chemu c
 Figure ISA-14.5 shows the windows when running `chemun`. The Registers sub window shows all registers and their values in the Registers portion of the sub window. The values change as you step through your program. The Registers sub window also shows a memory address that was just changed by a store instruction in the Memory Changed portion. The previous and new values are shown. When a store instruction is not executed, the Memory Changed displays hex f’s. The Instructions sub window shows a 11 instruction pipeline with the instruction pointed to by the `pc` highlighted in red. The five previous instructions and the five next instructions are shown. As you step through your program the displayed instructions are updated. When the instruction pointed to by the `pc` is a branch instruction, the 5 next instructions and the 5 instructions of the branch’s destination are displayed. The Commands sub window is where you type Chemu commands. The results of Chemu commands are displayed in the Results window. `Chemut` displays the same information, but it scrolls in the terminal window. 
 
 
-![alt_text](images/chemuwindows.png "image_tooltip")
+[commnet]: <> (![alt_text](images/chemuwindows.png "image_tooltip"))
+[[/images/path/to/image.ext|ALT TEXT]]
 
 
 

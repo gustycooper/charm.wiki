@@ -43,17 +43,17 @@ You will execute the Charm tools by entering them as commands in a Linux termina
 `% cp chemun ~/bin` \
 
 
-3. `% cd ../chibicc`, make `chibicc` executable, and copy to your `~/bin` \
+4. `% cd ../chibicc`, make `chibicc` executable, and copy to your `~/bin` \
 `% cd ../chibicc` \
 `% make` \
 `% cp chibicc ~/bin`
 
-4. `% cd ../chlink`, make `chlink` executable, and copy to your `~/bin` \
+5. `% cd ../chlink`, make `chlink` executable, and copy to your `~/bin` \
 `% cd ../chlink` \
 `% make` \
 `% cp chlinker ~/bin`
 
-5. Update the `PATH` variable in your `.bash_profile` to contain your `~/bin` directory. The `.bash_profile` is located in your `~` (or home directory). If your `~` directory does not have a `.bash_profile`, create one. \
+6. Update the `PATH` variable in your `.bash_profile` to contain your `~/bin` directory. The `.bash_profile` is located in your `~` (or home directory). If your `~` directory does not have a `.bash_profile`, create one. \
 `% cd` \
 `% vim .bash_profile`  - mine is `.zprofile`, add the following lines \
 `PATH="/Users/gusty/bin:${PATH}"` \
@@ -61,9 +61,9 @@ You will execute the Charm tools by entering them as commands in a Linux termina
 
     Note `/Users/gusty` is my `~/bin` directory. Update `/Users/gusty` to match your `~/bin` directory. It may be `/usr/your_name`.
 
-6. Execute your `.bash_profile` to enable your updated `PATH` variable. You initially do this. Subsequently, your `bash_profile` will be executed when you login. \
+7. Execute your `.bash_profile` to enable your updated `PATH` variable. You initially do this. Subsequently, your `bash_profile` will be executed when you login. \
 `% source ~/.bash_profile`
 
 After successfully completing the previous steps, you can enter `chasm`, `chemun`, `chemut`, and `chibicc` and your shell will execute them in your `~/bin` directory, just like it executes `ls`, `cat`, `gcc`, etc. from a `bin` directory.
 
-If you use a shell other than Bash, you will have to adjust steps 5 and 6. For example, I use `zshell` on my Macs, and I must edit my `.zprofile` file.
+If you use a shell other than Bash, you will have to adjust steps 6 and 7. For example, I use `zshell` on my Macs, and I must edit my `.zprofile` file.

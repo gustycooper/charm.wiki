@@ -1,7 +1,7 @@
 # Charm
 Charm consists of several components. The Charm toolchain can be built and run on Linux or MacOS. You can read more at *[Charm Guide](https://gusty.bike/charm.html)*.
 * [CPU - An Introduction](wiki/CPUIntroduction) - An introduction to how a CPU executes instructions stored in memory.
-* [Charm Instruction Set Architecture](wiki/CharmISA) - definition of registers, register conventions, instructions, and instruction format.
+* [Charm Instruction Set Architecture](wiki/CharmISAIntroduction) - definition of registers, register conventions, instructions, and instruction format.
 * Charm Assembly Language - definition of an assembly language programmers can use to write Charm assembly programs.
 * Charm Assembler - chasm - an assembler that translates Charm assembly language to a file format compatible with the Charm Emulator.
 * Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.

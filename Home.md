@@ -66,4 +66,4 @@ You will execute the Charm tools by entering them as commands in a Linux termina
 
 After successfully completing the previous steps, you can enter `chasm`, `chemun`, `chemut`, and `chibicc` and your shell will execute them in your `~/bin` directory, just like it executes `ls`, `cat`, `gcc`, etc. from a `bin` directory.
 
-If you use a shell other than Bash, you will have to adjust steps 12 and 13. For example, I use `zshell` on my Macs, and I must edit my `.zprofile` file.
+If you use a shell other than Bash, you will have to adjust steps 5 and 6. For example, I use `zshell` on my Macs, and I must edit my `.zprofile` file.

@@ -1,8 +1,17 @@
 # Charm
 Charm consists of several components. The Charm toolchain can be built and run on Linux or MacOS. You can read more at *[Charm Guide](https://gusty.bike/charm.html)*.
 * [CPU - An Introduction](wiki/CPUIntroduction) - An introduction to how a CPU executes instructions stored in memory.
-* [Charm Instruction Set Architecture](wiki/CharmISAIntroduction) - definition of registers, register conventions, instructions, and instruction format.
+* [Charm Instruction Set Architecture Introduction](wiki/CharmISAIntroduction) - definition of registers, register conventions, instructions, and instruction format.
 * Charm Assembly Language - definition of an assembly language programmers can use to write Charm assembly programs.
+  * [Charm Assembly Introduction](wiki/CharmAssemblyIntroduction) - An overview of various aspects of Charm Assembly.
+  * [Charm Load/Store Instructions](wiki/CharmLoadStore) - description of the various load and store instruction in Charm Assembly.
+  * [Charm Move, Shift, Compare Instructions](wiki/CharmMovShfCmp) - description of the move, shift, and compare instructions in Charm Assembly.
+  * [Charm Arithmetic and Logic Instructions](wiki/CharmArithmeticLogic) - description of arithmetic and logic instructions in Charm Assembly.
+  * [Branch Instructions](wiki/CharmBranch) - description of branch instructions in Charm assembly.
+  * [Kernel Mode Instructions](wiki/CharmKernel) - description of kernel mode instructions in Charm assembly.
+  * [Instruction Formats](wiki/CharmInstFormats) - description of the instruction formats in Charm assembly. Instruction formats define the bit layout of the binary instructions that correpsond to the assembly instructions.
+  * [Charm Interrupt Structure](wiki/CharmInterrupts) - description of the interrupt structure defined by the Charm ISA.
+  * [Homework](wiki/CharmAssemblyHomework) - homework questions for Charm Assembly.
 * Charm Assembler - chasm - an assembler that translates Charm assembly language to a file format compatible with the Charm Emulator.
 * Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.
   * chemut - Emulation uses stdin, stdout, and stderr in a terminal for control and display.

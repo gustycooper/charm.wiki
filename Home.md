@@ -13,6 +13,15 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * os - a simple OS that allows the assembly programs to call printf and scanf.
   * chaos - an OS that supports processes.
 
+# Charm Directory Organization
+Charm is organized into a collection of directories.
+* `chasm` - contains the source code for the Charm assembler.
+* `chemu` - contains the source for the Chemu emulator. This directory has subdirectories. The top-level `chemu` directory contains the source code for `charmweb`.
+  * `src` - contains the source for the terminal versions of the Chemu emulator. Within this directory, the `make` command makes both `chemut` and `chemun`. The code in the `src` directory is also used by `charmweb`, which reaches down into the `src` directory to get the source code. I would like to create two parallel directories like `charmweb` and `chemusrc` - one for the Flask web code and one the terminal versions - but the build mechanism of `charmweb` do not allow selecting relative paths such as ../chemusrc. The build mechanisms only allow selecting a relative subdirectory.
+* `chibicc` - contains the source code for the Charm C compiler.
+* `chlink` - contains the source code for the Charm linker.
+* `charmos` - contains the source code for the Charm operating systems. There are two versions of the OS. The Charm os.s is not really an OS, but it does provide several services that are executed in Kernel mode. For example, printf and scanf. The Charm chaos.s is an OS manages processes.
+
 # Installing Charm
 When you clone the `cpsc305` git repository, you get several subdirectories under the `cpsc305` top level directory. The Charm tools are in the subdirectory `charm`, which has several subdirectories: `chasm`, `chemu`, and `chibicc`. The subdirectories `chasm`, `chemu`, and `chibicc` contain source code and makefiles for `chasm`, `chemu`, and `chibicc`. The makefiles build the `chasm`, `chemu`, and `chibicc` executable programs. Chasm has one executable - `chasm`. Chemu has two executables - `chemun` and `chemut`. `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Most likely, `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. 
 

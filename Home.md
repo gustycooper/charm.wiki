@@ -10,7 +10,7 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Branch Instructions](wiki/CharmBranch) - description of branch instructions in Charm assembly.
   * [Kernel Mode Instructions](wiki/CharmKernel) - description of kernel mode instructions in Charm assembly.
   * [Instruction Formats](wiki/CharmInstFormats) - description of the instruction formats in Charm assembly. Instruction formats define the bit layout of the binary instructions that correpsond to the assembly instructions.
-  * [Charm Interrupt Structure](wiki/CharmInterrupts) - description of the interrupt structure defined by the Charm ISA.
+  * [Charm Interrupt Structure](wiki/CharmInterruptStructure) - description of the interrupt structure defined by the Charm ISA.
   * [Homework](wiki/CharmAssemblyHomework) - homework questions for Charm Assembly.
 * Charm Assembler - chasm - an assembler that translates Charm assembly language to a file format compatible with the Charm Emulator.
 * Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.

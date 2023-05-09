@@ -28,7 +28,7 @@ A **program** _consists of algorithms and data structures_. Our C algorithms are
 
 The CPU has several specialized registers. Two specialized registers are the **_Program Counter_** (**_pc_**) (sometimes called the **_Instruction Pointer_** (**_ip_**)) and status register (**_cpsr_**). The pc contains the address of a machine instruction that the CPU executes. The status register keeps the result of comparison instructions - for example, two registers are equal, not equal, or less than. The results of comparison instructions are used by conditional branch instructions - for example, branch on not equal to a new address. A computer performs three **_stages_** of instruction execution in a continuous loop. The three stages **FETCH**, **DECODE**, **EXECUTE** are shown in Figure ISA-2.
 
-[[images/cpuRegsAlu1.png|ALT TEXT]]
+[[images/cpuRegsAlu1.jpg|CPU, Regs, ALU, Buses, Memory]]
 
 #### Figure ISA-1. CPU, Registers, ALU, Memory, and Buses
 
@@ -64,7 +64,7 @@ To store a byte from a CPU register into memory, the CPU and memory perform the 
 
 Charm is a 32-bit ISA. Charms registers and addresses are 32-bits. The load and store instructions move 32-bits (4 bytes) from/to memory into/out of registers. The CPU has internal buses that connect registers to the ALU. Arithmetic and logic instructions cause the contents of registers to be routed through the ALU and back into registers. For example, an add instruction routes two registers through the ALU, which does the add, placing the sum into a register. Compare instructions route two registers through the ALU comparing their contents, setting the result in the CPU’s status register, called the `cpsr` in Charm. For example, comparing two registers that have the same value sets the Z bit in the `cpsr`, which indicates equality. Figure ISA-3 shows CPU (with registers and ALU), memory, and the address/data/control buses.
 
-[[images/cpuRegsAlu2.jpg|ALT TEXT]]
+[[images/cpuRegsAlu2.jpg|CPU, Regs, ALU, Buses, Memory]]
 
 #### Figure ISA-3. State Machine and Assembly Instructions
 

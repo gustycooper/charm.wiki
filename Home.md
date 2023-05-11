@@ -13,6 +13,9 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Charm Interrupt Structure](wiki/CharmInterruptStructure) - description of the interrupt structure defined by the Charm ISA.
   * [Homework](wiki/CharmAssemblyHomework) - homework questions for Charm Assembly.
 * Charm Assembler - chasm - an assembler that translates Charm assembly language to a file format compatible with the Charm Emulator.
+  * [Charm Assembly Programming](wiki/CharmAsmProgramming) - description of basic assembly programming in Charm.
+  * [Invoking chasm](wiki/InvokingChasm) - description of how to run `chasm` - the Charm assembler.
+  * [chasm Homework](wiki/ChasmHomework) - 
 * Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.
   * chemut - Emulation uses stdin, stdout, and stderr in a terminal for control and display.
   * chemun - Emulation uses ncurses to create control and display windows in the terminal.

@@ -20,6 +20,10 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * chemut - Emulation uses stdin, stdout, and stderr in a terminal for control and display.
   * chemun - Emulation uses ncurses to create control and display windows in the terminal.
   * charmweb - Emulation is embedded in HTML and a Flask server, which runs locally on your computer.
+  * [chemu Introduction](wiki/ChemuIntroduction) - an introduction to the Charm emulator.
+  * [chemu Windows](wiki/CheumWindows) - description and diagram of Charm emulator windwows.
+  * [chemu Commands](wiki/CheumCommands) - description Charm emulator commands.
+  * [chemu Homework](wiki/ChemuHomework) - homework questions for Charm emulator.
 * Charm C Compiler - chibicc - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, chibicc works, but the generated code follows a stack machine and does not efficiently use the registers. 
 * Charm Linker - a linker that links multiple Charm .o files into a_out.o. At this time the linker can be used to demonstrate the concepts of linking .o files into an executable. I have not used it much.
 * Charm OS - There are two versions of the OS.

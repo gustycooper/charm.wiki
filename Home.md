@@ -24,6 +24,17 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [chemu Windows](wiki/ChemuWindows) - description and diagram of Charm emulator windwows.
   * [chemu Commands](wiki/ChemuCommands) - description Charm emulator commands.
   * [chemu Homework](wiki/ChemuHomework) - homework questions for Charm emulator.
+* Assembly Programming
+  * [Loads and Stores](wiki/AssemblyLoadsStores) - load and store instructions are used to move data from and to memory.
+  * [Assembly If Statements](wiki/AssemblyIfs) - this section describes how to create if statements using assembly code.
+  * [Assembly Loop Statements](wiki/AssemblyLoops) - this section describes how to create loops using assembly code.
+  * [Assembly Functions](wiki/AssemblyLeafFuctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
+  * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables.
+* Charm Assembly Labs - a collection of practice problems you can solve to improve your knowledge of assembly programming.
+  * [Lab Loads and Stores](wikd/LabLoadsStores)
+  * [Lab If Statements](wikd/LabIfs)
+  * [Lab Loop Statements](wikd/LabLoops)
+  * [Lab Functions](wikd/LabFunctions) 
 * Charm C Compiler - chibicc - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, chibicc works, but the generated code follows a stack machine and does not efficiently use the registers. 
 * Charm Linker - a linker that links multiple Charm .o files into a_out.o. At this time the linker can be used to demonstrate the concepts of linking .o files into an executable. I have not used it much.
 * Charm OS - There are two versions of the OS.

@@ -30,7 +30,7 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Assembly If Homework](wiki/AssemblyIfHomework) - homework questions for Assembly if statements.
   * [Assembly Loop Statements](wiki/AssemblyLoops) - this section describes how to create loops using assembly code.
   * [Assembly Loop Homework](wiki/AssemblyLoopHomework) - homework questions for Assembly if statements.
-  * [Assembly Functions](wiki/AssemblyLeafFuctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
+  * [Assembly Leaf Functions](wiki/AssemblyLeafFunctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
   * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables.
 * Charm Assembly Labs - a collection of practice problems you can solve to improve your knowledge of assembly programming.
   * [Lab Loads and Stores](wikd/LabLoadsStores)

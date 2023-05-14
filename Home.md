@@ -11,7 +11,7 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Kernel Mode Instructions](wiki/CharmKernel) - description of kernel mode instructions in Charm assembly.
   * [Instruction Formats](wiki/CharmInstFormats) - description of the instruction formats in Charm assembly. Instruction formats define the bit layout of the binary instructions that correpsond to the assembly instructions.
   * [Charm Interrupt Structure](wiki/CharmInterruptStructure) - description of the interrupt structure defined by the Charm ISA.
-  * [Homework](wiki/CharmAssemblyHomework) - homework questions for Charm Assembly.
+  * [Charm Assembly Homework](wiki/CharmAssemblyHomework) - homework questions for Charm Assembly.
 * Charm Assembler - chasm - an assembler that translates Charm assembly language to a file format compatible with the Charm Emulator.
   * [Charm Assembly Programming](wiki/CharmAsmProgramming) - description of basic assembly programming in Charm.
   * [Invoking chasm](wiki/InvokingChasm) - description of how to run `chasm` - the Charm assembler.
@@ -25,8 +25,9 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [chemu Commands](wiki/ChemuCommands) - description Charm emulator commands.
   * [chemu Homework](wiki/ChemuHomework) - homework questions for Charm emulator.
 * Assembly Programming
-  * [Loads and Stores](wiki/AssemblyLoadsStores) - load and store instructions are used to move data from and to memory.
+  * [Assembly Loads and Stores](wiki/AssemblyLoadsStores) - load and store instructions are used to move data from and to memory.
   * [Assembly If Statements](wiki/AssemblyIfs) - this section describes how to create if statements using assembly code.
+  * [Assembly If Homework](wiki/AssemblyIfHomework) - homework questions for Assembly if statements.
   * [Assembly Loop Statements](wiki/AssemblyLoops) - this section describes how to create loops using assembly code.
   * [Assembly Functions](wiki/AssemblyLeafFuctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
   * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables.

@@ -32,11 +32,11 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Assembly Loop Homework](wiki/AssemblyLoopHomework) - homework questions for Assembly if statements.
   * [Assembly Leaf Functions](wiki/AssemblyLeafFunctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
   * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables.
-* Charm Assembly Labs - a collection of practice problems you can solve to improve your knowledge of assembly programming.
-  * [Lab Loads and Stores](wikd/LabLoadsStores)
-  * [Lab If Statements](wikd/LabIfs)
-  * [Lab Loop Statements](wikd/LabLoops)
-  * [Lab Functions](wikd/LabFunctions) 
+* [Charm Assembly Labs](wiki/AssemblyLabs) - a collection of practice problems you can solve to improve your knowledge of assembly programming. There are labs for the following.
+  * Lab Loads and Stores
+  * Lab If Statements
+  * Lab Loop Statements
+  * Lab Functions
 * Charm C Compiler - chibicc - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, chibicc works, but the generated code follows a stack machine and does not efficiently use the registers. 
 * Charm Linker - a linker that links multiple Charm .o files into a_out.o. At this time the linker can be used to demonstrate the concepts of linking .o files into an executable. I have not used it much.
 * Charm OS - There are two versions of the OS.

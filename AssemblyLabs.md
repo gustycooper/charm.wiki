@@ -2,7 +2,7 @@
 
 For this lab, you use chasm and chemu to run two assembly programs. One of the programs is the file `asmlab1ldrstr.s`, which you modify as described previously. The second program is `asmlab1arithmetic.s` (described previously), which you must create.
 
-Both of these programs can be found on [Assembly Loads and Stores](wiki/AssemblyLoadsStores).
+Both of these programs can be found on [Assembly Loads and Stores](../wiki/AssemblyLoadsStores).
 
 ## Lab Submission
 
@@ -10,7 +10,7 @@ Submit the files `asmlab1ldrstr.s` and `asmlab1arithmetic.s`.
 
 # Lab - ISA If Statements
 
-For this lab, you use chasm and chemu to run one C program and two assembly programs. The C program and one of the assembly programs are provided. You create the second assembly program. All of the programs and figures discussed in this lab can be found on [Assembly If Statements](wiki/AssemblyIfs).
+For this lab, you use chasm and chemu to run one C program and two assembly programs. The C program and one of the assembly programs are provided. You create the second assembly program. All of the programs and figures discussed in this lab can be found on [Assembly If Statements](../wiki/AssemblyIfs).
 
 1. Use `asm` and `emu` to assemble and run the C code in Figure ISA-16 and the assembly code in Figure ISA-17. You must add a `main` function to Figure ISA-16 to get the C code (`figisa16.c`) to run. As you run the Figure ISA-17 code, be sure to watch the registers and memory change. Verify the code works as it is supposed to. If you do not do this, you will not develop knowledge and skills needed for our ISA project and our test.
 2. Change the values of the variables `a` and `b` to be 100 and 101, and rerun the C code and the assembly code.
@@ -37,7 +37,7 @@ Submit the files `figisa16.c` (that you create) and  `myifelse.s`.
 
 # Lab - ISA Loops
 
-For this lab, you use chasm and chemu to run one C program and three assembly programs. The three assembly programs are provided. All of the programs and figures discussed in this lab can be found on [Assembly Loop Statements](wiki/AssemblyLoops).
+For this lab, you use chasm and chemu to run one C program and three assembly programs. The three assembly programs are provided. All of the programs and figures discussed in this lab can be found on [Assembly Loop Statements](../wiki/AssemblyLoops).
 
 1. Create a C program, `my_three_loops.c` that demonstrates the three sample loops in the previous three sections.
 2. Use `chasm` and `chemu` to assemble and run the three sample assembly code loops in Figures ISA-18, ISA-19, and ISA-20.
@@ -53,7 +53,7 @@ Submit your `my_three_loops.c` and your updated versions of the assembly program
 
 # Lab - ISA Functions
 
-For this lab, you use Chasm and Chemu to assemble and run Charm assembly programs. All of the programs and figures discussed in this lab can be found on [Assembly Leaf Functions](wiki/AssemblyLeafFunctions).
+For this lab, you use Chasm and Chemu to assemble and run Charm assembly programs. All of the programs and figures discussed in this lab can be found on [Assembly Leaf Functions](../wiki/AssemblyLeafFunctions).
 
 1. Use `chasm` and `chemu` to assemble and run the assembly code as shown in Figure ISA-23. 
 2. Update the function `add3` in Figure ISA-23 to be `add4` so that it has four parameters and returns the sum of all four parameters. Name your updated file `figisa23_b.s`. You will have to add a static variable `d` to your new program.

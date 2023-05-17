@@ -66,3 +66,30 @@ For this lab, you use Chasm and Chemu to assemble and run Charm assembly program
 
 Submit your `figisa23_b.s`, `figisa24_b.s`, and screenshots demonstrating you running the 3 combinations for each.
 
+# Lab - ISA Functions and Stack
+
+All of the programs and figures discussed in this lab can be found on [Assembly Function with Stacks](../wiki/AssemblyFunctions).
+
+1. Use C to compile and run the C code in ISA-28. Modify the C code as needed to get it to compile and run.
+2. Use `chasm` and `chemu` to assemble and run the Charm assembly code in ISA-30. Be sure you understand the Charm assembly code in ISA-30.
+3. Use C to compile and run the C code in ISA-31. Modify the C code as needed to get it to compile and run.
+4. Use `chasm` and `chemu` to assemble and run the Charm assembly code in ISA-32. Be sure you understand the Charm assembly code in ISA-32.
+5. Create a version of the code in ISA-32 that has a function `smalllargeavg` that finds the smallest and the largest elements in the array and returns the average of the two. Place your code in a file `smalllargeavg.s`.
+6. What is an activation record?
+7. What is a stack frame?
+8. Why does largest/smallest save registers r4 and r5 on the stack?
+9. What is the size of the stack created by largest/smallest?
+10. Why does largest/smallest require the size of stack that it allocates? 
+11. What are the services provided by ChOS?
+12. In what mode are the ChOS services executed?
+13. What are two ways to access a ChOS service?
+14. In which direction does a Charm stack grow?
+15. Suppose the value of r13 is `0x4ff8`, and you call a function, `my_func`, that must allocate a stack that is 16 bytes. What is the value of r13 during the execution of the body of `my_func`?
+16. After completing this section of our document, what three sections of a program have we implemented in our Charm assembly programming? What sections have not been implemented?
+
+## Lab Submission
+
+Submit the following.
+
+1. `smalllargestavg.s`, your modified version of the assembly code for Figure ISA-32.
+2. Your answers to questions 6 through 16 from above.

@@ -97,6 +97,6 @@ bal end					0x90000214
 					x 0x100 1
 ```
 
-## oneword
+## oneword twoword
 
-This is a oneword header. I will link to this from another wiki page.
+This is a two word header. I will link to this from another wiki page.

@@ -97,6 +97,6 @@ bal end					0x90000214
 					x 0x100 1
 ```
 
-## chare object
+## charm object
 
 This is a two word header. I will link to this from another wiki page.

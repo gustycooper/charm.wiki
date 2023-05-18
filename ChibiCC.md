@@ -89,10 +89,7 @@ int main(int argc, char **argv) {
 }
 ```
 
-
-
 ### chibicc Generated gusty.s File
-
 
 ```
 // .file 1 "gusty.c"

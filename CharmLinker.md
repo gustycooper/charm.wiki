@@ -37,7 +37,7 @@ SAMPLE INVOCATIONS
  	% chasm -o gusty.o code1.o code2.o
 ```
 
-## Charm Object File Format
+## Charm Objects
 
 Chasm and Chlinker generate Charm .o files. Chemu reads Charm .o files so that the programmer can execute them. Invoking `chibicc` `-c` `file.c` generates both a `file.s` and a `file.o` so it appears as if `chibicc` generates a `.o`; however, `chibicc` generates a `.s` and runs `chasm` to generate the `.o`. 
 
@@ -96,7 +96,3 @@ bal end					0x90000214
 					gusty 0x104 1
 					x 0x100 1
 ```
-
-## charm object
-
-This is a two word header. I will link to this from another wiki page.

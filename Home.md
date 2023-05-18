@@ -42,7 +42,7 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [chaos.s - process OS](wiki/ProcessOs) - An OS that manages processes. Has a round-robin scheduler. Also provides a more robust API that `os.s`.
 * [Charm C Compiler](wiki/ChibiCC) - `chibicc` - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, `chibicc` works, but the generated code follows a stack machine and does not efficiently use the registers. At this time chibicc is more of a novelty. Someday, I may improve the code generator and use it for develop chaos.
 * [Charm Linker](wiki/CharmLinker) - a linker that links multiple Charm `.o` files into `a_out.o`. At this time the linker can be used to demonstrate the concepts of linking `.o` files into an executable. I have not used it much. 
-* [Charm Object File Format](wiki/CharmLinker#charm-object-file-form)- a description of the Charm object file format.
+* [Charm Object File Format](wiki/CharmLinker#charm-object)- a description of the Charm object file format.
 
 # Charm Directory Organization
 Charm is organized into a collection of directories.

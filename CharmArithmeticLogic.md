@@ -28,7 +28,6 @@ Arithmetic and logic instruction perform operations add, subtract, multiply, div
 
    opcd: op2 value		op2 semantics
    0x5?: rm 			Value in register rm
-  <code>0x6?: <em>imm<sub>16</sub>_ 			`16-bit immediate _imm<sub>16</sub>_ value in instruction
+  >0x6?: imm-16 		16-bit immediate value in instruction
 ```
-
 #### Figure ISA-9. Charm Arithmetic and Logic Instructions

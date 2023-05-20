@@ -79,9 +79,7 @@ There are many details in the function `home`, but the key function call is
 result = chemu.do(command) ← Function call in chemuw.py
 ```
 
-The function call to `chemu.do` calls the function `method_do` in `chemupython.c`. The `chemuw.py` file has an import statement (`import chemu`). The module `chemu` is created from the `chemupython.c` file, and it has several functions that can be called, one of which is `chemu.do`. See section 
-
-[chemupython.c Initialization](#chemupythonc-initialization) for details on module `chemu` and its function.
+The function call to `chemu.do` calls the function `method_do` in `chemupython.c`. The `chemuw.py` file has an import statement (`import chemu`). The module `chemu` is created from the `chemupython.c` file, and it has several functions that can be called, one of which is `chemu.do`. See section [chemupython.c Initialization](#chemupythonc-initialization) for details on module `chemu` and its function.
 
 ```
 static PyObject *method_do(PyObject *self, PyObject *args) ← Function in chemupython.c
@@ -323,9 +321,7 @@ Now that `charmweb` is built, you can run it and connect your server to it.
 
 ### run.sh
 
-run.sh contains commands that run `charmweb` within the Flask server. The virtual environment is activated and `flask` is started with the `chemuw` `flask` app. `chemuw.py` is the Python file located in the same directory as run.sh, and is described in 
-
-[chemuw.py](#chemuwpy). The third line in the code below is on one line in the `run.sh` file.
+run.sh contains commands that run `charmweb` within the Flask server. The virtual environment is activated and `flask` is started with the `chemuw` `flask` app. `chemuw.py` is the Python file located in the same directory as run.sh, and is described in [chemuw.py](#chemuwpy). The third line in the code below is on one line in the `run.sh` file.
 
 ```
 #!/bin/bash

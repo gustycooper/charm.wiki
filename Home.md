@@ -1,5 +1,5 @@
-# Charm
-Charm consists of several components. The Charm toolchain can be built and run on Linux or MacOS. You can read more at *[Charm Guide](https://gusty.bike/charm.html)*.
+# Charma
+Charm defines an Instruction Set Architecture (ISA), and consists of C code that implement a toolchain for programming and running Charm programs. The Charm toolchain can be built and run on Linux or MacOS. If you are a Windows computer user, you can install Windows Subystem for Linux and run the Charm toolchain. This wiki contains documentation describing Charm. If you prefer to read a contiguous document, you can at *[Charm Guide](https://gusty.bike/charm.html)*.
 * [CPU - An Introduction](wiki/CPUIntroduction) - An introduction to how a CPU executes instructions stored in memory.
 * [Charm Instruction Set Architecture Introduction](wiki/CharmISAIntroduction) - definition of registers, register conventions, instructions, and instruction format.
 * Charm Assembly Language - definition of an assembly language programmers can use to write Charm assembly programs.
@@ -16,13 +16,10 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Charm Assembly Programming](wiki/CharmAsmProgramming) - description of basic assembly programming in Charm.
   * [Invoking chasm](wiki/InvokingChasm) - description of how to run `chasm` - the Charm assembler.
   * [chasm Homework](wiki/ChasmHomework) - homework questions for `chasm`.
-* Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.
-  * chemut - Emulation uses stdin, stdout, and stderr in a terminal for control and display.
-  * chemun - Emulation uses ncurses to create control and display windows in the terminal.
-  * charmweb - Emulation is embedded in HTML and a Flask server, which runs locally on your computer.
+* Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.  `chemut` is an emulation that uses stdin, stdout, and stderr in a terminal for control and display. As you enter commands the information scrolls in the terminal.  `chemun` is an emulation uses ncurses to create control and display windows in the terminal. It is a quasi-GUI in a terminal window.  `charmweb` embeds the emulator in a browser-based user interface. charmweb consists of a Flask server, HTML, CSS, and Javascript. The Flask server is executed locally and you connect your browser to it.
   * [chemu Introduction](wiki/ChemuIntroduction) - an introduction to the Charm emulator.
-  * [chemu Windows](wiki/ChemuWindows) - description and diagram of Charm emulator windwows.
-  * [chemu Commands](wiki/ChemuCommands) - description Charm emulator commands.
+  * [chemu Windows](wiki/ChemuWindows) - description and diagram of Charm emulator windwows that are provided by `chemut`.
+  * [chemu Commands](wiki/ChemuCommands) - description Charm emulator commands. These commands are available in all versions of the emulator user interfaces.
   * [chemu Homework](wiki/ChemuHomework) - homework questions for Charm emulator.
 * Assembly Programming
   * [Assembly Loads and Stores](wiki/AssemblyLoadsStores) - load and store instructions are used to move data from and to memory.
@@ -30,8 +27,8 @@ Charm consists of several components. The Charm toolchain can be built and run o
   * [Assembly If Homework](wiki/AssemblyIfHomework) - homework questions for Assembly if statements.
   * [Assembly Loop Statements](wiki/AssemblyLoops) - this section describes how to create loops using assembly code.
   * [Assembly Loop Homework](wiki/AssemblyLoopHomework) - homework questions for Assembly if statements.
-  * [Assembly Leaf Functions](wiki/AssemblyLeafFunctions) - this section describes how to define functions and call functions using assembly code. This section defines a calls leaf functions, which are functions that do not call other functions. 
-  * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables.
+  * [Assembly Leaf Functions](wiki/AssemblyLeafFunctions) - this section describes how to define functions and call functions using assembly code. This section defines leaf functions, which are functions that do not call other functions. Simple leaf functions do not require creating a stack.
+  * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables and save/restore registers.
   * [Charm Assembly Labs](wiki/AssemblyLabs) - a collection of practice problems you can solve to improve your knowledge of assembly programming. There are labs for the following.
     * Lab Loads and Stores
     * Lab If Statements
@@ -43,16 +40,19 @@ Charm consists of several components. The Charm toolchain can be built and run o
 * [Charm C Compiler](wiki/ChibiCC) - `chibicc` - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, `chibicc` works, but the generated code follows a stack machine and does not efficiently use the registers. At this time chibicc is more of a novelty. Someday, I may improve the code generator and use it for develop chaos.
 * [Charm Linker](wiki/CharmLinker) - a linker that links multiple Charm `.o` files into `a_out.o`. At this time the linker can be used to demonstrate the concepts of linking `.o` files into an executable. I have not used it much. 
 * [Charm Object File Format](wiki/CharmLinker#charm-objects)- a description of the Charm object file format.
-* [Chasm Design and Discussion](wiki/ChasmDesign) - a discussion of the high-level design of Chasm.
+* [Chasm Design and Implementation Discussion](wiki/ChasmDesign) - a discussion of the high-level design of Chasm.
+* [Chemu Design and Implementation Discussion](wiki/ChemuDesign) - a discussion of the high-level design of Chemu.
+* [Charmweb Design and Implementation Discussion](wiki/CharmwebDesign) - a discussion of the high-level design of Charmweb.
 
 # Charm Directory Organization
 Charm is organized into a collection of directories.
 * `chasm` - contains the source code for the Charm assembler.
 * `chemu` - contains the source for the Chemu emulator. This directory has subdirectories. The top-level `chemu` directory contains the source code for `charmweb`.
   * `src` - contains the source for the terminal versions of the Chemu emulator. Within this directory, the `make` command makes both `chemut` and `chemun`. The code in the `src` directory is also used by `charmweb`, which reaches down into the `src` directory to get the source code. I would like to create two parallel directories like `charmweb` and `chemusrc` - one for the Flask web code and one the terminal versions - but the build mechanism of `charmweb` do not allow selecting relative paths such as ../chemusrc. The build mechanisms only allow selecting a relative subdirectory.
+* `samplecode` - contains sample Charm assembly code. Files with names like `figisa4.s` correspond to a figure in the Charm wiki.
+* `charmos` - contains the source code for the Charm operating systems. There are two versions of the OS. The Charm os.s is not really an OS, but it does provide several services that are executed in Kernel mode. For example, printf and scanf. The Charm chaos.s is an OS manages processes.
 * `chibicc` - contains the source code for the Charm C compiler.
 * `chlink` - contains the source code for the Charm linker.
-* `charmos` - contains the source code for the Charm operating systems. There are two versions of the OS. The Charm os.s is not really an OS, but it does provide several services that are executed in Kernel mode. For example, printf and scanf. The Charm chaos.s is an OS manages processes.
 
 # Installing Charm
 When you clone the `cpsc305` git repository, you get several subdirectories under the `cpsc305` top level directory. The Charm tools are in the subdirectory `charm`, which has several subdirectories: `chasm`, `chemu`, and `chibicc`. The subdirectories `chasm`, `chemu`, and `chibicc` contain source code and makefiles for `chasm`, `chemu`, and `chibicc`. The makefiles build the `chasm`, `chemu`, and `chibicc` executable programs. Chasm has one executable - `chasm`. Chemu has two executables - `chemun` and `chemut`. `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Most likely, `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. 

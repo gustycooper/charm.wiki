@@ -1,4 +1,4 @@
-# Charma
+# Charm
 Charm defines an Instruction Set Architecture (ISA), and consists of C code that implement a toolchain for programming and running Charm programs. The Charm toolchain can be built and run on Linux or MacOS. If you are a Windows computer user, you can install Windows Subystem for Linux and run the Charm toolchain. This wiki contains documentation describing Charm. If you prefer to read a contiguous document, you can at *[Charm Guide](https://gusty.bike/charm.html)*.
 * [CPU - An Introduction](wiki/CPUIntroduction) - An introduction to how a CPU executes instructions stored in memory.
 * [Charm Instruction Set Architecture Introduction](wiki/CharmISAIntroduction) - definition of registers, register conventions, instructions, and instruction format.

@@ -22,7 +22,7 @@ OPTIONS
 
 SAMPLE INVOCATIONS
 
-* Invoke chasm and create the “binary” `file.s`.
+* Invoke chasm and create the “binary” `file.o`.
 
 ```
  	% chasm file.s

@@ -10,10 +10,11 @@ creates a Charm binary (`file.o`) from the Charm assembly code in `file.s`. The 
 
 There are three versions of Chemu. 
 
+## Chemu Options
 
 * `chemun` - This version of Chemu uses `ncurses` to provide “windows” in a Linux terminal. To run `chemun`, the Linux terminal window has minimal height (lines) and width (characters) requirements. If the terminal window does not satisfy the minimum requirements, `chemun` states the minimum and exits. You may have to reduce the font size to get a window large enough for `chemun`. The current version of `chemun` requires a window with 41 lines and 136 columns.
 * `chemut` - This version of Chemu runs directly in a Linux terminal.
-* `charmweb` - This version of Chemu runs in the context of HTML and a Flask server. The flask server runs locally in the Linux environment on your computer. You access it by entering ??? in your browser.
+* `charmweb` - This version of Chemu runs in the context of HTML and a Flask server. The flask server runs locally in the Linux environment on your computer. You access it by entering `http://127.0.0.1:5000` in your browser.
 
 All versions accept the same commands. The `chemut` version is useful for copying / pasting the results of testing. The `chemun` version is a more appealing programming experience. The `charmweb` version is nice for those who enjoy a browser-based interface.
 

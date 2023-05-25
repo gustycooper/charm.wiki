@@ -29,14 +29,13 @@ Charm defines an Instruction Set Architecture (ISA), and consists of C code that
   * [Assembly Loop Homework](wiki/AssemblyLoopHomework) - homework questions for Assembly if statements.
   * [Assembly Leaf Functions](wiki/AssemblyLeafFunctions) - this section describes how to define functions and call functions using assembly code. This section defines leaf functions, which are functions that do not call other functions. Simple leaf functions do not require creating a stack.
   * [Assembly Function with Stacks](wiki/AssemblyFunctions) - this section describes how to define functions with a stack on which to allocate local variables and save/restore registers.
-  * [Charm Assembly Labs](wiki/AssemblyLabs) - a collection of practice problems you can solve to improve your knowledge of assembly programming. There are labs for the following.
-    * Lab Loads and Stores
-    * Lab If Statements
-    * Lab Loop Statements
-    * Lab Functions
-* Charm Operating Systems
+  * [Charm Assembly Labs](wiki/AssemblyLabs) - a collection of practice problems you can solve to improve your knowledge of assembly programming. There are labs for loads and stores, if statements, loop statements, and functions.
+* [Charm Operating Systems](wiki/CharmOses)
   * [os.s - basic OS](wiki/BasicOs) - Not really an OS, but does provide some services. This is used when learning assembly language programming in a computer architecture class. `os.s` allows programmers to call printf to print variables to the display.
-  * [chaos.s - process OS](wiki/ProcessOs) - An OS that manages processes. Has a round-robin scheduler. Also provides a more robust API that `os.s`.
+  * [chaos.s - process OS](wiki/ProcessOs) - An OS that manages processes. Has a round-robin scheduler. Also provides a more robust API that `os.s`. Matt Nguyen and I worked together on chaos.s. 
+  * [chaos.s API](wiki/ChaosAPI) - API for chaos.s programming.
+  * [Chemu -o and -m Options](wiki/ChemuOptions) - When to use -o and -m with Chemu.
+  * [Sample chaos.s Session](wiki/SampleChaosSession) - Demonstration of running processes in chaos.s. Shows slow motion of OS context switches.
 * [Charm C Compiler](wiki/ChibiCC) - `chibicc` - a compiler that translates C into Charm assembly. I modified [Rui Ueyamm's chibicc](https://github.com/rui314/chibicc) to generate Charm Assembly. For the most part, `chibicc` works, but the generated code follows a stack machine and does not efficiently use the registers. At this time chibicc is more of a novelty. Someday, I may improve the code generator and use it for develop chaos.
 * [Charm Linker](wiki/CharmLinker) - a linker that links multiple Charm `.o` files into `a_out.o`. At this time the linker can be used to demonstrate the concepts of linking `.o` files into an executable. I have not used it much. 
 * [Charm Object File Format](wiki/CharmLinker#charm-objects)- a description of the Charm object file format.

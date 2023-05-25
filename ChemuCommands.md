@@ -5,10 +5,10 @@ All versions of Chemu accept the same commands. Most commands are one letter. I 
 
 ### Running Charm Code - Step and Breakpoint Commands
 
-The step, step over, slow motion, and breakpoint commands allow you to execute Charm code. When you run a C or Java program, you usually just run the code. You often have some `printf` and `scanf` calls in your code that provide indications that it is running. You typically do not run Charm code like running a C program. Charm programs are smaller where you are learning the basics of assembly programming. You may want to execute one (or a few) assembly instructions at a time.  After executing some Charm instructions, you examine registers and memory to see the state of Chemu to determine if your code executed correctly. You can execute a single Charm instruction or you can execute multiple Charm instructions. The `pc` (or `r15`) contains the address where execution begins. A single step command (`s`) executes one Charm instruction. A single step command performs the Fetch-Decode-Execute cycle for one Charm instruction. A multiple step command (`s &lt;n>`) executes the next `n` instructions, where `n` is a number. For example, you can execute the next 22 instructions by entering 
+The step, step over, slow motion, and breakpoint commands allow you to execute Charm code. When you run a C or Java program, you usually just run the code. You often have some `printf` and `scanf` calls in your code that provide indications that it is running. You typically do not run Charm code like running a C program. Charm programs are smaller where you are learning the basics of assembly programming. You may want to execute one (or a few) assembly instructions at a time.  After executing some Charm instructions, you examine registers and memory to see the state of Chemu to determine if your code executed correctly. You can execute a single Charm instruction or you can execute multiple Charm instructions. The `pc` (or `r15`) contains the address where execution begins. A single step command (`s`) executes one Charm instruction. A single step command performs the Fetch-Decode-Execute cycle for one Charm instruction. A multiple step command (`s <n>`) executes the next `n` instructions, where `n` is a number. For example, you can execute the next 22 instructions by entering 
 
  \
-`>` `s` `22`
+`> s 22`
 
 Chemu does have a `run` command, but it is used after you have verified your program executes correctly using `s`(tep) commands. The Chemu `run` command is used for system level testing. For example, you may have a Charm program that calls Charm OS `printf`. You have tested your program using steps and breakpoints. You want a complete run that demonstrates the entire program. When doing this, you place a branch to self at the end of your `main` function. The following is a sample branch to self. All of the Figures in this module with Charm assembly code are terminated with branches to self.
 
@@ -24,13 +24,13 @@ When Chemu loads your `.o` file, the `pc` is set to the address in the last `.te
 
 
 * `s` - This is the **step** command, and it executes one Charm instruction. The step command does a fetch, decode, and execute of one Charm instruction
-* `s &lt;n>` - This **step** command executes `&lt;n>` instructions, where `&lt;n>` is a number. For example, the command `s` `100` executes 100 instructions. If an instruction to be executed has a breakpoint set, `step` `&lt;n>` returns without executing that instruction because you have hit the breakpoint. `step` `&lt;n>` also returns before executing `&lt;n>` instructions if an Chemu encounters an illegal instruction, accesses memory that does not exist, or executes an instruction that branches to itself. The maximum number on the step command is 30000. 
+* `s <n>` - This **step** command executes `<n>` instructions, where `<n>` is a number. For example, the command `s` `100` executes 100 instructions. If an instruction to be executed has a breakpoint set, `step` `<n>` returns without executing that instruction because you have hit the breakpoint. `step` `<n>` also returns before executing `<n>` instructions if an Chemu encounters an illegal instruction, accesses memory that does not exist, or executes an instruction that branches to itself. The maximum number on the step command is 30000. 
 * `so` - This is the **step over** command. If the current instruction is a `blr` instruction, you can issue the `so` command to step over the function call. This means the entire function is executed and you stop at the instruction immediately following the `blr` instruction.
 * `run` - Runs a program until you have hit a breakpoint, encounters an illegal instruction, accesses an invalid memory address, or encounters a branch to self. When learning to program in Charm assembly, use `s`(tep) commands to verify your program is correct before using a `run` command.
-* `sm n &lt;m>` - The **slow motion** command. `sm` executes `n` instructions in slow motion. The slow motion command allows you to watch your program as it executes. You can watch the instructions execute, the registers change, and memory change. The default is to execute one instruction per second. The `&lt;m>` parameter changes the period to be between 1 and 5 seconds. For example, `sm` `25` `4` executes 25 instructions with a gap of four seconds between each instruction. The first instruction is executed, then Chemu waits 4 seconds and the second instruction is executed, then Cheum waits 4 seconds and the third instruction is executed, and so on.
+* `sm n <m>` - The **slow motion** command. `sm` executes `n` instructions in slow motion. The slow motion command allows you to watch your program as it executes. You can watch the instructions execute, the registers change, and memory change. The default is to execute one instruction per second. The `<m>` parameter changes the period to be between 1 and 5 seconds. For example, `sm` `25` `4` executes 25 instructions with a gap of four seconds between each instruction. The first instruction is executed, then Chemu waits 4 seconds and the second instruction is executed, then Cheum waits 4 seconds and the third instruction is executed, and so on.
 * `s`, `so`, `run`, and `sm` results - The results of executing a `s` (step), `so` (step over), `run`, or `sm` (slow motion) command is one of the following. 
     * One instruction is executed and the PC points to the instruction following the current instruction.
-    * `breakpoint: &lt;addr of breakpoint>` - indicates you have hit a breakpoint. The address of the breakpoint is displayed.
+    * `breakpoint: <addr of breakpoint>` - indicates you have hit a breakpoint. The address of the breakpoint is displayed.
     * `branch to self:` - indicates you have encountered a branch to self instruction. A branch to self is a tight loop and looks like the following.
 
         ```
@@ -39,11 +39,11 @@ When Chemu loads your `.o` file, the `pc` is set to the address in the last `.te
         ```
 
 
-    * `Instruction mem access error: pc: &lt;addr>, inst: &lt;inst>` - indicates your program attempted to access an illegal memory address. The address of the instruction and the hex value of the instruction is displayed.
-    * `Illegal instruction: pc: &lt;addr>, inst: &lt;inst>` - indicates your program attempted to execute an illegal instruction. The address of the instruction and the hex value of the instruction is displayed.
+    * `Instruction mem access error: pc: <addr>, inst: <inst>` - indicates your program attempted to access an illegal memory address. The address of the instruction and the hex value of the instruction is displayed.
+    * `Illegal instruction: pc: <addr>, inst: <inst>` - indicates your program attempted to execute an illegal instruction. The address of the instruction and the hex value of the instruction is displayed.
     * `waiting on input from scanf:` - indicates your program has executed a `scanf` call and is waiting on input from `scanf`. After entering your input, you must resume execution by entering a `s` (step), `so` (step over), `run`, or `sm` (slow motion) command.
-* `st` - Control the total number of instructions (or steps) before stopping. The default total number of instructions is 500. If you enter a `run`, `s` `&lt;n>`, or `sm` `&lt;n>` command and your program executes 500 instructions, Chemu will stop. Establishing a total number of instructions is handy when you are testing loops, which can get hung iterating. This allows you to see where your program is hung.
-    * `st` `&lt;n>` - The total steps command establishes the total number of instructions (or steps) Chemu executes before stopping. 
+* `st` - Control the total number of instructions (or steps) before stopping. The default total number of instructions is 500. If you enter a `run`, `s` `<n>`, or `sm` `<n>` command and your program executes 500 instructions, Chemu will stop. Establishing a total number of instructions is handy when you are testing loops, which can get hung iterating. This allows you to see where your program is hung.
+    * `st` `<n>` - The total steps command establishes the total number of instructions (or steps) Chemu executes before stopping. 
     * `st` - display the total number of instructions executed - equivalent to the total number of steps. The total begins at 0. Each time you use a register command set `r15` (`pc`), the total is reset to 0.
 * `smb`, `smu` , and `smt` - Control how slow motion executes. 
     * `smb` - Enable slow motion in **both** kernel and user mode. Slow motion in both kernel and user mode is default.
@@ -54,7 +54,7 @@ Chemu has two breakpoints - breakpoint 0 and breakpoint 1.
 
 
 
-* `b &lt;addr>` - the `b` command (or Breakpoint 0 command) sets a breakpoint at address `&lt;addr>`. For example, `b` `0x748` sets a breakpoint at address `0x748`. You can use Charm symbols for the breakpoint address. For example, you can set a breakpoint on the label `else` in the following code, by entering the `b` `else` command. You clear a Breakpoint 0 by entering `b -1`
+* `b <addr>` - the `b` command (or Breakpoint 0 command) sets a breakpoint at address `<addr>`. For example, `b` `0x748` sets a breakpoint at address `0x748`. You can use Charm symbols for the breakpoint address. For example, you can set a breakpoint on the label `else` in the following code, by entering the `b` `else` command. You clear a Breakpoint 0 by entering `b -1`
 
     ```
     ldr r0, a
@@ -76,7 +76,7 @@ Chemu has two breakpoints - breakpoint 0 and breakpoint 1.
     ```
 
 
-* `b1 &lt;addr>` - the b1 command (or Breakpoint 1 command) sets a second breakpoint at address `&lt;addr>`. You clear Breakpoint 1 by entering `b1 -1`
+* `b1 <addr>` - the b1 command (or Breakpoint 1 command) sets a second breakpoint at address `<addr>`. You clear Breakpoint 1 by entering `b1 -1`
 * `b`  - display the breakpoint addresses
 
 
@@ -159,7 +159,7 @@ The next two memory commands generate random numbers and place them into memory.
 
 * `y` - display symbols in the `.o` file and their corresponding addresses. Symbols (or identifiers) are defined with `.label`, `.variable`, `.array`, `.structure`, `.pointer`, `.float`, `.function.`, `local`, and `.extern` directives. These symbols are available in `chemu` and can be used on `d`, `db`, `l`, `b`, and `b1` commands.
 * `ld file.o` - load `file.o` into memory. Most of the time, we simply load a `file.o` when we invoke Chemu. The `ld` command allows multiple loads, but you must be careful to not overwrite a previous load.
-* `&lt; chemu.txt` - run the script `chemu.txt`, which is a text file containing Chemu commands. A Chemu script file can be handy when running test cases. You can create a collection of commands that establish test parameters and easily execute them as a script.
+* `< chemu.txt` - run the script `chemu.txt`, which is a text file containing Chemu commands. A Chemu script file can be handy when running test cases. You can create a collection of commands that establish test parameters and easily execute them as a script.
 * `v` - Turn verbose off (off by default). This is useful for seeing more information as the Chemu computer executes. The verbose flag is used by me when I need to see more information - like for testing and debugging the Chemu emulator code. 
     * `v` anything - Turn verbose on
     * `v` by itself - Turn verbose off
@@ -174,8 +174,8 @@ Process commands are applicable when running `chaos`, the Charm Operating System
 
 * `smt` - Control how timer interrupts are generated. 
     * `smt` - This causes timer interrupts to be generated when running in slow motion. The default is to generate a timer interrupt every 10 instructions that are executed in user mode.
-    * `smt &lt;n>` - This changes the slow motion timer interrupt to be generated every &lt;n> instruction.
+    * `smt <n>` - This changes the slow motion timer interrupt to be generated every <n> instruction.
     * `smt 0` - This turns off the slow motion timer interrupt and resets the period to be 10 instructions.
 * `ps` - Display the processes.
-* `ps` `&lt;pid>` - Display information about the process with `pid`.
-* `ps` `&lt;pname>` - Display information about the process with `pname`.
+* `ps` `<pid>` - Display information about the process with `pid`.
+* `ps` `<pname>` - Display information about the process with `pname`.

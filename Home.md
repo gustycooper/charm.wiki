@@ -18,7 +18,8 @@ Charm defines an Instruction Set Architecture (ISA), and consists of C code that
   * [chasm Homework](wiki/ChasmHomework) - homework questions for `chasm`.
 * Charm Emulator - chemu - An emulation of the Charm ISA. The emulation consists of one CPU and main memory. The output of chasm can be loaded into chemu and executed. There are three user interfaces to chemu, each of which has its own executable.  `chemut` is an emulation that uses stdin, stdout, and stderr in a terminal for control and display. As you enter commands the information scrolls in the terminal.  `chemun` is an emulation uses ncurses to create control and display windows in the terminal. It is a quasi-GUI in a terminal window.  `charmweb` embeds the emulator in a browser-based user interface. charmweb consists of a Flask server, HTML, CSS, and Javascript. The Flask server is executed locally and you connect your browser to it.
   * [chemu Introduction](wiki/ChemuIntroduction) - an introduction to the Charm emulator.
-  * [chemu Windows](wiki/ChemuWindows) - description and diagram of Charm emulator windwows that are provided by `chemut`.
+  * [chemun Windows](wiki/ChemuWindows) - description and diagram of Charm emulator windwows that are provided by `chemun`.
+  * [charmweb Windows](wiki/CharmwebWindows) - description and diagram of Charm emulator windwows that are provided by `charmweb`.
   * [chemu Commands](wiki/ChemuCommands) - description Charm emulator commands. These commands are available in all versions of the emulator user interfaces.
   * [chemu Homework](wiki/ChemuHomework) - homework questions for Charm emulator.
 * Assembly Programming

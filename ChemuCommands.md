@@ -62,14 +62,7 @@ Chemu has two breakpoints - breakpoint 0 and breakpoint 1.
     bne else
     mov r0, 2
     bal endif
-    ```
-
-
-
-    `.label else      > b else `sets a breakpoint at this address
-
-
-    ```
+    .label else      > b else sets a breakpoint at this address
     mov r0, 1
     .label endif
     str r0, b
@@ -177,5 +170,5 @@ Process commands are applicable when running `chaos`, the Charm Operating System
     * `smt <n>` - This changes the slow motion timer interrupt to be generated every <n> instruction.
     * `smt 0` - This turns off the slow motion timer interrupt and resets the period to be 10 instructions.
 * `ps` - Display the processes.
-* `ps` `<pid>` - Display information about the process with `pid`.
-* `ps` `<pname>` - Display information about the process with `pname`.
+* `ps <pid>` - Display information about the process with `pid`.
+* `ps <pname>` - Display information about the process with `pname`.

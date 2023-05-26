@@ -43,20 +43,29 @@ Charm has 16 general purpose registers, `r0` through `r15`.  Each register is 32
 * `r14` - Link Register (`lr`) - `r14` is the link register and referred to as either `r14` or `lr`. The `lr` is used by the `blr` instruction, which branches to a destination address and stores the return address in `r14`.
 * `r15` - Program Counter (`pc`). - `r15` is the program counter and referred to as either `r15` or `pc`. The address in the `pc` is used to implement the fetch, decode, and execute cycle.
 
+Charm also provides 16 registers that are used by the operating system in kernel and interrupt mode. These registers are described in the Section Charm Operating Systems (FIX LINK).
+
 ## Charm Status Register
 
 Charm has one 32-bit status register (`cpsr`), which is defined as follows. Figure 4 shows the CPSR. The `N` and `Z` bits are used to implement conditional branches.
 
 * `N` - bit 31 - Negative flag which is set when the operation is negative; otherwise cleared
 * `Z` - bit 30 - Zero flag, which is set when the operation is zero; otherwise cleared
-* `C` - bit 29 - Carry flag, which is set when the result of an unsigned operation creates an overflow; otherwise cleared. For example, when adding two 32-bit quantities creates an answer that does not fit into 32 bits, the `C` flag is set. This bit can be used to implement 64-bit unsigned arithmetic with 32-bit registers. For Tiny emu, the `C` flag will always be 0.
-* `V` - bit 28 - Overflow flag, which is set when signed arithmetic causes an overflow; otherwise cleared. If addition and a Positive+Positive yields Negative or Negative+Negative yields a Positive, the `V` flag is set. If subtraction and a Negative-Positive yields a Positive or Positive-Negative yields a Negative, the `V` flag is set. For Tiny emu, the `V` flag will always be 0.
-* `U` - bit 27 - User mode flag, which is set when the CPU is in user mode. The `U` bit is reset when the CPU is in kernel mode. The `ker` instruction changes the CPU mode from user to kernel.
-* `OS` - bit 1 - OS loaded flag, which is set when Chemu is invoked with the `-o` option to load the Charm operating system.
+* `C` - bit 29 - Carry flag, which is set when the result of an unsigned operation creates an overflow; otherwise cleared. For example, when adding two 32-bit quantities creates an answer that does not fit into 32 bits, the `C` flag is set. This bit can be used to implement 64-bit unsigned arithmetic with 32-bit registers. For now in Chemu, the C flag will always be 0.
+* `V` - bit 28 - Overflow flag, which is set when signed arithmetic causes an overflow; otherwise cleared. If addition and a Positive+Positive yields Negative or Negative+Negative yields a Positive, the `V` flag is set. If subtraction and a Negative-Positive yields a Positive or Positive-Negative yields a Negative, the `V` flag is set. For now in Chemu, the C flag will always be 0.
+* `U` - bit 27 - User mode flag, which is set when the CPU is in user mode. The `U` bit is reset when the CPU is in kernel mode. The `ker` instruction changes the CPU mode from user to kernel mode. A timer interrupt changes the CPU mode from user to interrupt mode.
+* `K` - bit 26 - Kernel mode flag, which is set when the CPU is in kernel mode. The K bit is reset when the CPU is in kernel mode. The `ker` instruction changes the CPU mode from user to kernel mode.
+* `I` - bit 25 - Interrupt mode flag, which is set when the CPU is in interrupt mode. The I bit is reset when the CPU is not in interrupt mode. A timer interrupt changes the CPU mode from user to interrupt mode.
+* Previous mode - bits 20 to 23 - Indicates the previous mode, which 0 indicates the previous mode was user, 1 indicates the previous mode was kernel, and 2 indicates the previous mode was interrupt mode.
+* `OS` - bit 1 - OS loaded flag, which is set when Chemu is invoked with the `-o` or `-m` options to load one of the Charm operating systems.
 
 ## Charm Modes of Execution
 
-Charm defines two modes of execution - user and kernel. User mode is where regular user applications execute. Kernel mode is where the OS executes. Several Charm instructions are mode dependent. The mode of execution is shown in the `U` bit of the Charm status register. When you load a program in Chemu, it begins in user mode, with the `U` bit set. The `ker` instruction is used to transition from user mode to kernel mode. When performing the `ker` instruction, Chemu clears the `U` bit in the status register, generates a user-to-kernel mode interrupt, which is handled by the interrupt vector table to enter the base address of the OS. The OS transitions back to user mode using the `srg` instruction to set the `U` bit in the status register.
+Charm defines two modes of execution - user and operating system (or OS). User mode is where regular user applications execute. OS mode is where the OS executes. OS mode has two modes - kernel and interrupt. The `ker` instruction generates a synchronous interrupt which transitions Chemu from user mode to kernel mode. The timer interrupt is an asynchronous interrupt which transitions Chemu to interrupt mode. Both synchronous and asynchronous Interrupts are handled by the interrupt vector table, which (currently) is defined to be at memory location `0xff00`. `cpu.c` has a function `set_rupt` that is called from `command.c` to establish the base address of the interrupt vector table to be 0xff00. Interrupt vectors are processed differently by the basic OS (`os.s`) and the process OS (`chaos.s`). See the Section Charm Operating Systems (FIX LINK) for how each OS processes interrupts.
+
+Several Charm instructions are mode dependent. The mode of execution is shown in the `U`, `K`, and `I`` bits of the Charm status register. The `ker` instruction is only available when in user mode. The `srg`, `ioi`, `mkd`, and `mks` instructions are only available when in OS mode. Executing a mode dependent instruction in the incorrect mode results in an illegal instruction. 
+
+When you load a program in Chemu, it begins in user mode, with the `U` bit set. The `ker` instruction is used to transition from user mode to kernel mode. When performing the `ker` instruction, Chemu clears the `U` bit in the status register, generates a user-to-kernel mode interrupt, which is handled by the interrupt vector table to enter the base address of the OS. The simple OS (os) transitions back to user mode using the srg instruction to set the U bit in the status register. See Section chaos.s (FIX LINK) for how chaos processes interrupts.
 
 ## CPU Pipeline
 

@@ -7,8 +7,9 @@ All versions of Chemu accept the same commands. Most commands are one letter. I 
 
 The step, step over, slow motion, and breakpoint commands allow you to execute Charm code. When you run a C or Java program, you usually just run the code. You often have some `printf` and `scanf` calls in your code that provide indications that it is running. You typically do not run Charm code like running a C program. Charm programs are smaller where you are learning the basics of assembly programming. You may want to execute one (or a few) assembly instructions at a time.  After executing some Charm instructions, you examine registers and memory to see the state of Chemu to determine if your code executed correctly. You can execute a single Charm instruction or you can execute multiple Charm instructions. The `pc` (or `r15`) contains the address where execution begins. A single step command (`s`) executes one Charm instruction. A single step command performs the Fetch-Decode-Execute cycle for one Charm instruction. A multiple step command (`s <n>`) executes the next `n` instructions, where `n` is a number. For example, you can execute the next 22 instructions by entering 
 
- \
-`> s 22`
+```
+> s 22
+```
 
 Chemu does have a `run` command, but it is used after you have verified your program executes correctly using `s`(tep) commands. The Chemu `run` command is used for system level testing. For example, you may have a Charm program that calls Charm OS `printf`. You have tested your program using steps and breakpoints. You want a complete run that demonstrates the entire program. When doing this, you place a branch to self at the end of your `main` function. The following is a sample branch to self. All of the Figures in this module with Charm assembly code are terminated with branches to self.
 
@@ -18,9 +19,7 @@ Chemu does have a `run` command, but it is used after you have verified your pro
 bal end
 ```
 
-
 When Chemu loads your `.o` file, the `pc` is set to the address in the last `.text` directive. If you have formatted your `.s` file correctly, this means your program is ready to execute after loading the `.o` file into Chemu. Otherwise, you must set the `pc` to the start address of your program. Chemu has a step (`s`) command, step over (`so`) command, `run` command, and a slow motion (`sm`) command.
-
 
 
 * `s` - This is the **step** command, and it executes one Charm instruction. The step command does a fetch, decode, and execute of one Charm instruction
@@ -38,21 +37,19 @@ When Chemu loads your `.o` file, the `pc` is set to the address in the last `.te
         bal self             // branch to self
         ```
 
-
     * `Instruction mem access error: pc: <addr>, inst: <inst>` - indicates your program attempted to access an illegal memory address. The address of the instruction and the hex value of the instruction is displayed.
     * `Illegal instruction: pc: <addr>, inst: <inst>` - indicates your program attempted to execute an illegal instruction. The address of the instruction and the hex value of the instruction is displayed.
     * `waiting on input from scanf:` - indicates your program has executed a `scanf` call and is waiting on input from `scanf`. After entering your input, you must resume execution by entering a `s` (step), `so` (step over), `run`, or `sm` (slow motion) command.
-* `st` - Control the total number of instructions (or steps) before stopping. The default total number of instructions is 500. If you enter a `run`, `s` `<n>`, or `sm` `<n>` command and your program executes 500 instructions, Chemu will stop. Establishing a total number of instructions is handy when you are testing loops, which can get hung iterating. This allows you to see where your program is hung.
+* `st` - Control the total number of instructions (or steps) before stopping. The default total number of instructions is 500. If you enter a `run`, `s <n>`, or `sm <n>` command and your program executes 500 instructions, Chemu will stop. Establishing a total number of instructions is handy when you are testing loops, which can get hung iterating. This allows you to see where your program is hung.
     * `st` `<n>` - The total steps command establishes the total number of instructions (or steps) Chemu executes before stopping. 
     * `st` - display the total number of instructions executed - equivalent to the total number of steps. The total begins at 0. Each time you use a register command set `r15` (`pc`), the total is reset to 0.
 * `smb`, `smu` , and `smt` - Control how slow motion executes. 
     * `smb` - Enable slow motion in **both** kernel and user mode. Slow motion in both kernel and user mode is default.
-    * `smu` - Enable slow motion in user mode only. This disables slow motion on code that executes in kernel mode, which is part of the operating system (`chaos`).
-    * smt - 
+    * `smu` - Enable slow motion in user mode only. This disables slow motion on code that executes in kernel mode, which is part of the operating system (`chaos`). This allows you to slowly watch the instructions of your procs, but zip through the OS code that processes interrupts and service calls by your procs.
+    * `smt` - Enable a timer interrupt in slow motion. By default a timer interrupt is generated after executing 10 user mode instructions.
+    * `smt <n>` - Enable a timer interrupt in slow motion after executing `<n>` instructions.
 
 Chemu has two breakpoints - breakpoint 0 and breakpoint 1.
-
-
 
 * `b <addr>` - the `b` command (or Breakpoint 0 command) sets a breakpoint at address `<addr>`. For example, `b` `0x748` sets a breakpoint at address `0x748`. You can use Charm symbols for the breakpoint address. For example, you can set a breakpoint on the label `else` in the following code, by entering the `b` `else` command. You clear a Breakpoint 0 by entering `b -1`
 
@@ -68,24 +65,18 @@ Chemu has two breakpoints - breakpoint 0 and breakpoint 1.
     str r0, b
     ```
 
-
-* `b1 <addr>` - the b1 command (or Breakpoint 1 command) sets a second breakpoint at address `<addr>`. You clear Breakpoint 1 by entering `b1 -1`
+* `b1 <addr>` - the `b1` command (or Breakpoint 1 command) sets a second breakpoint at address `<addr>`. You clear Breakpoint 1 by entering `b1 -1`
 * `b`  - display the breakpoint addresses
-
 
 ### Register Commands
 
 The register commands allow you to view and modify the contents of registers. 
-
-
 
 * `r` - show all Charm registers. When running `chemun` or `charmweb` the registers are always displayed in the register window so this command does not show new information. When running `chemut`, this command shows all registers and their values.
 * `r 1` - show one Charm register. For example, `r` `1` shows register 1. The number after `r` is the register to show, and it can be 0 to 15. For example, `r` `14` shows register 14. This command is more useful in `chemut` than `chemun` and `charmweb`, where you see all registers in the register window.
 * `r 1 0x10` - modify a Charm register. `r 1 0x10` puts 16 into register 1 (`r1`). The first number after `r` is the register to be modified, and the second number after `r` is the value to put in the register. The register number can be 0 to 15.  The value is a number - decimal (positive or negative) or hexadecimal.
 
 The next two register commands generate random numbers and place them into registers. I thought these commands would be useful in generating test cases; however, they are not as useful as I originally thought. The commands exist for now. They may be deprecated in the future.
-
-
 
 * `r 1 r` - modify reg 1 with a random 32-bit number
 * `r 1 rN` - modify reg 1 with a random number
@@ -94,12 +85,9 @@ The next two register commands generate random numbers and place them into regis
     * `N=-1`, negative random number between 0 and -100. E.g., `> r 4 r-1`
     * `N=-2`, negative random number between 0 and -200. E.g., `> r 4 r-2`
 
-
 ### Memory Commands
 
 The memory commands allow you to view and modify the contents of memory. Dumping memory displays the values of memory locations as hex numbers. You can dump memory words (32-bit quantities) using the `d` command or bytes (8-bit quantities) using the `db` command. Listing memory, using the `l` command, displays the values of memory locations as Charm instructions. Listing memory disassembles memory words. Using dump and list commands without an address operand, continues from where the previous dump or list command finished. The number of words/bytes dumped/listed is sticky, which means it stays the same until it is changed by including a length on a dump/list command. Then it sticks to that value until it is changed again. 
-
-
 
 * `d` - dump 32 words of memory, starting at the address where the last dump ended. Display each word as an 8-digit hex number that is a 32-bit Big-Endian value. The first time you enter a `d` command without a number, the dump begins at address 0 and the number of words to dump is 32. The number of words remains 32 until you change it with a `d` `address` `length` command.
 * `d 500` - dump 32 words of memory starting at memory address 500 as 32-bit quantities. The number of words dumped depends on your use of a `d` `address` `length` command.
@@ -116,8 +104,6 @@ The memory commands allow you to view and modify the contents of memory. Dumping
 
 The next two memory commands generate random numbers and place them into memory. I thought these commands would be useful in generating test cases; however, they are not as useful as I originally thought. The commands exist for now. They may be deprecated in the future.
 
-
-
 * `m 100 r` - modify memory address 100 with a random 32-bit number
 * `m 100 rN` - modify memory address 100 with a random number
     * N=1, random number between 0 and 100
@@ -125,10 +111,7 @@ The next two memory commands generate random numbers and place them into memory.
     * N=-1, negative random number between 0 and 100
     * N=-2, negative random number between 0 and 200
 
-
 ### Miscellaneous Commands
-
-
 
 * `q` - quit - exit Chemu.
 * `0x54` - Entering a hex number results in the corresponding decimal number being displayed, which for this sample is `decimal: 84`.
@@ -149,7 +132,6 @@ The next two memory commands generate random numbers and place them into memory.
     0x00000728: str r7, [r13, #-4]!
     ```
 
-
 * `y` - display symbols in the `.o` file and their corresponding addresses. Symbols (or identifiers) are defined with `.label`, `.variable`, `.array`, `.structure`, `.pointer`, `.float`, `.function.`, `local`, and `.extern` directives. These symbols are available in `chemu` and can be used on `d`, `db`, `l`, `b`, and `b1` commands.
 * `ld file.o` - load `file.o` into memory. Most of the time, we simply load a `file.o` when we invoke Chemu. The `ld` command allows multiple loads, but you must be careful to not overwrite a previous load.
 * `< chemu.txt` - run the script `chemu.txt`, which is a text file containing Chemu commands. A Chemu script file can be handy when running test cases. You can create a collection of commands that establish test parameters and easily execute them as a script.
@@ -158,12 +140,9 @@ The next two memory commands generate random numbers and place them into memory.
     * `v` by itself - Turn verbose off
 * `.ls` - run the `ls` command as a child process. The . prefixes Linux commands. Using this command is not as useful as I originally envisioned. It is better to simply use another terminal window. Using this command in `chemun` does not work well because Linux commands write to `stdout`, which messes up the look of the ncurses windows. The . prefixes may be deprecated in the future.
 
-
 ### Process Commands
 
 Process commands are applicable when running `chaos`, the Charm Operating System that manages processes. See the section `chaos` Operating System for more information on chaos. Timer interrupts are needed for chaos to perform context switches between processes. Chemu and `chaos` do not have a hardware timer that generates and interrupts. Instead, a timer interrupt is generated after executing a specific number of instructions. Timer interrupts are generated in slow motion mode.
-
-
 
 * `smt` - Control how timer interrupts are generated. 
     * `smt` - This causes timer interrupts to be generated when running in slow motion. The default is to generate a timer interrupt every 10 instructions that are executed in user mode.

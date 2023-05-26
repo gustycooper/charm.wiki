@@ -44,15 +44,15 @@ Charm defines an Instruction Set Architecture (ISA), and consists of C code that
 * [Chemu Design and Implementation Discussion](wiki/ChemuDesign) - a discussion of the high-level design of Chemu.
 * [Charmweb Design and Implementation Discussion](wiki/CharmwebDesign) - a discussion of the high-level design of Charmweb.
 
-# Charm Directory Organization
+# [Charm](https://github.com/gustycooper/charm/tree/main) Directory Organization
 Charm is organized into a collection of directories.
-* `chasm` - contains the source code for the Charm assembler.
-* `chemu` - contains the source for the Chemu emulator. This directory has subdirectories. The top-level `chemu` directory contains the source code for `charmweb`.
-  * `src` - contains the source for the terminal versions of the Chemu emulator. Within this directory, the `make` command makes both `chemut` and `chemun`. The code in the `src` directory is also used by `charmweb`, which reaches down into the `src` directory to get the source code. I would like to create two parallel directories like `charmweb` and `chemusrc` - one for the Flask web code and one the terminal versions - but the build mechanism of `charmweb` do not allow selecting relative paths such as ../chemusrc. The build mechanisms only allow selecting a relative subdirectory.
-* `samplecode` - contains sample Charm assembly code. Files with names like `figisa4.s` correspond to a figure in the Charm wiki.
-* `charmos` - contains the source code for the Charm operating systems. There are two versions of the OS. The Charm os.s is not really an OS, but it does provide several services that are executed in Kernel mode. For example, printf and scanf. The Charm chaos.s is an OS manages processes.
-* `chibicc` - contains the source code for the Charm C compiler.
-* `chlink` - contains the source code for the Charm linker.
+* [chasm](https://github.com/gustycooper/charm/tree/main/chasm) - contains the source code for the Charm assembler.
+* [chemu](https://github.com/gustycooper/charm/tree/main/chemu) - contains the source for the Chemu emulator. This directory has subdirectories. The top-level `chemu` directory contains the source code for `charmweb`.
+  * [src](https://github.com/gustycooper/charm/tree/main/chemu/src) - contains the source for the terminal versions of the Chemu emulator. Within this directory, the `make` command makes both `chemut` and `chemun`. The code in the `src` directory is also used by `charmweb`, which reaches down into the `src` directory to get the source code. I would like to create two parallel directories like `charmweb` and `chemusrc` - one for the Flask web code and one the terminal versions - but the build mechanism of `charmweb` do not allow selecting relative paths such as ../chemusrc. The build mechanisms only allow selecting a relative subdirectory.
+* [samplecode](https://github.com/gustycooper/charm/tree/main/samplecode) - contains sample Charm assembly code. Files with names like `figisa4.s` correspond to a figure in the Charm wiki.
+* [charmos](https://github.com/gustycooper/charm/tree/main/charmos) - contains the source code for the Charm operating systems. There are two versions of the OS. The Charm os.s is not really an OS, but it does provide several services that are executed in Kernel mode. For example, printf and scanf. The Charm chaos.s is an OS manages processes.
+* [chibicc](https://github.com/gustycooper/charm/tree/main/chibicc) - contains the source code for the Charm C compiler.
+* [chlink](https://github.com/gustycooper/charm/tree/main/chlink) - contains the source code for the Charm linker.
 
 # Installing Charm
 When you clone the `cpsc305` git repository, you get several subdirectories under the `cpsc305` top level directory. The Charm tools are in the subdirectory `charm`, which has several subdirectories: `chasm`, `chemu`, and `chibicc`. The subdirectories `chasm`, `chemu`, and `chibicc` contain source code and makefiles for `chasm`, `chemu`, and `chibicc`. The makefiles build the `chasm`, `chemu`, and `chibicc` executable programs. Chasm has one executable - `chasm`. Chemu has two executables - `chemun` and `chemut`. `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Most likely, `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. 
@@ -60,36 +60,47 @@ When you clone the `cpsc305` git repository, you get several subdirectories unde
 You will execute the Charm tools by entering them as commands in a Linux terminal window, just like you enter `ls`, `cd`, `cp`, `pwd`, etc. You must create the Charm executable programs, place the Charm programs in a local `bin` directory and update your the `PATH` environment variable. The followings steps provide details.
 
 1. `cd` to your home directory (or ~ (squiggle) directory) and create a bin directory. \
-`% cd` \
-`% mkdir bin`
+```
+% cd
+% mkdir bin
+```
 
 2. `% cd` to your `cpsc305/charm/chasm`, make `chasm`, and copy to your `~/bin`. \
-`% cd to your cpsc305/charm/chasm` \
-`% make` \
-`% cp chasm ~/bin`
+```
+% cd to your cpsc305/charm/chasm
+% make
+% cp chasm ~/bin
+```
 
 3. `% cd ../chemu`, make `chemu` executables, and copy to your `~/bin` \
-`% cd ../chemu` \
-`% make` \
-`% cp chemut ~/bin` \
-`% cp chemun ~/bin` \
-
+```
+% cd ../chemu
+% make
+% cp chemut ~/bin
+% cp chemun ~/bin
+```
 
 4. `% cd ../chibicc`, make `chibicc` executable, and copy to your `~/bin` \
-`% cd ../chibicc` \
-`% make` \
-`% cp chibicc ~/bin`
+```
+% cd ../chibicc
+% make
+% cp chibicc ~/bin
+```
 
 5. `% cd ../chlink`, make `chlink` executable, and copy to your `~/bin` \
-`% cd ../chlink` \
-`% make` \
-`% cp chlinker ~/bin`
+```
+% cd ../chlink
+% make
+% cp chlinker ~/bin
+```
 
 6. Update the `PATH` variable in your `.bash_profile` to contain your `~/bin` directory. The `.bash_profile` is located in your `~` (or home directory). If your `~` directory does not have a `.bash_profile`, create one. \
-`% cd` \
-`% vim .bash_profile`  - mine is `.zprofile`, add the following lines \
-`PATH="/Users/gusty/bin:${PATH}"` \
-`export PATH` \
+```
+% cd
+% vim .bash_profile  - mine is .zprofile, add the following lines
+PATH="/Users/gusty/bin:${PATH}"
+export PATH
+```
 
     Note `/Users/gusty` is my `~/bin` directory. Update `/Users/gusty` to match your `~/bin` directory. It may be `/usr/your_name`.
 

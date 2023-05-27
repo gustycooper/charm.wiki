@@ -23,13 +23,15 @@ gusty.c	gusty.o	gusty.s
 Chibicc is a full C compiler. You can read its capabilities at [https://github.com/rui314/chibicc](https://github.com/rui314/chibicc). You create code just like you normally do; however, there are several things you must consider and/or do.
 
 1. You must place all C code in one `.c` file. The original `chibicc` has the ability to link multiple `.c` files; however, this feature is not implemented in Charm `chibicc`.
-2. `main` must be the first function in your `.c` file. The generated Charm assembly code has one `.text` `0x700` statement. When your program is loaded, the `pc` is set to `0x700`, and you want the `main` function to be located at this address. If you want `main` to be at a position other than first, you could edit the resulting `.s` file to adjust the `.text` statement in front of the `.label` `main`.
+2. `main` must be the first function in your `.c` file. The generated Charm assembly code has one `.text` `0x700` statement. When your program is loaded, the `pc` is set to `0x700`, and you want the `main` function to be located at this address. If you want `main` to be at a position other than first, you could edit the resulting `.s` file to adjust the `.text` statement in front of the `.label main`.
 3. The generated Charm assemble code has one `.data` `0x100` statement. All of the C static data is placed in this area. For a program with a lot of static data, it can spill into the code located at `0x700`. For programs with regular amounts of static data this is not a problem.
 4. The Charm `chibicc` places a branch to self at the end of `main`. This allows you to run your program, and if it is successful, it will return when it encounters the branch to self.
 5. Charm does not support type `double`, so all floating point numbers must be `float`.
-6. `chibicc` does not support system includes like `#include` `&lt;stdio.h>`. If you want to create a C program that calls `printf`, you must include a `printf` function prototype in your input stream.  \
-`int printf(char *format, ...); \
-`Perhaps, I will create some system include files in the future.
+6. `chibicc` does not support system includes like `#include stdio.h>`. If you want to create a C program that calls `printf`, you must include a `printf` function prototype in your input stream.
+
+`int printf(char *format, ...);`
+
+Perhaps, I will create some system include files in the future.
 7. I have used `chibicc`, but it is not completely tested. I have compiled and executed C code that implements the ISA projects. I know there are some portions of the `chibicc` code generator that still generates Intel assembly. For example, functions with variable arguments. Thus, you could get some code that does not run as expected or some code that does not assemble.
 8. Currently, `chibicc` computes stack sizes of functions that are workable, but it is not as good as I would like. Intel C compilers generate negative offsets for local variables. I converted those negative offsets to positive, which works; however, I need to study the code to fully understand the computation of function stacks and update it. 
 

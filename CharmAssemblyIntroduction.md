@@ -17,31 +17,27 @@ The file charmCardLandscape provides a concise listing of all Charm instructions
 
 ## Charm Instructions
 
-All Charm instructions are 32-bits. The section **Charm Instruction Formats** shows how the 32-bits are allocated. These 32-bits are the binary version of the instruction. You create the assembly version of the instruction and `chasm` translates the assembly into the binary. For example, the assembly instruction `mov` `r3`, `#4` is translated to `0x70300004`. Each Charm instruction has an 8-bit opcode that is in bits 24-31 (see Figure ISA-13). The sections describing Charm instructions have a table that shows the opcode, the instruction, and the instruction semantics. On your first reading of the material, just focus on the instruction and instruction semantics, and this is the knowledge needed for assembly programming. The opcode is needed to understand the information in the section Charm Instruction Format. The following are sample instruction descriptions. 
+All Charm instructions are 32-bits. The section **Charm Instruction Formats** shows how the 32-bits are allocated. These 32-bits are the binary version of the instruction. You create the assembly version of the instruction and `chasm` translates the assembly into the binary. For example, the assembly instruction `mov r3, 4` is translated to `0x70300004`. Each Charm instruction has an 8-bit opcode that is in bits 24-31 (see Figure ISA-13). The sections describing Charm instructions have a table that shows the opcode, the instruction, and the instruction semantics. On your first reading of the material, just focus on the instruction and instruction semantics, and this is the knowledge needed for assembly programming. The opcode is needed to understand the information in the section Charm Instruction Format. The following are sample instruction descriptions. 
 
 ```
     opcd: instruction		instruction semantics
+    0x50: add rd, rm, rn	rd ← rm + rn		add
+    0x?0: mov rd, op2		rd ← op2  op2 is two's complement
 
-```
-
-* `0x50: add rd, rm, rn	rd ← rm + rn		add`
-* `0x?0: mov rd, op2		rd ← op2  op2 is two's complement`
-
-```
 op2 can be 
     opcd: op2 value		op2 semantics
 
 ```
 
 * `0x7?: rm 			`Value in register `rm`
-* <code>0x8?: <em>imm<sub>20</sub>_ 			`20-bit 2’s complement number in _imm<sub>20</sub>_
+* <code>0x8?: <em>imm<sub>20</sub> 			`20-bit 2’s complement number in _imm<sub>20</sub>_
 
 The `instruction` column shows an instruction and its operands. The operands are shown as generic values. For example, the generic values `rd`, `rm`, `rn` are replaced with real register values: `add` `r3,` `r2,` `r0`.
 
 The `instruction semantics` column describes what the instruction does. For example,  \
 `rd ← rm + rn `means that the values of `rm` and `rn` are added together with the sum placed into `rd`. The sample instruction `add` `r3,` `r2,` `r0` adds `r2` and `r0` with the sum placed in `r3`.
 
-The `opcd` column can be used to construct the 8-bit instruction opcode, which is shown in Figure ISA-13. For the `add` instruction, the `0x50` is its opcode. For the `mov` instruction, the `0x?0` is the bottom four bits of the opcode. The upper four bits are dependent upon `op2`, which can be a register (e.g., `mov` `r0,` `r5`) or an immediate (e.g., `mov` `r0,` `#4`). The upper four bits are `0x6?` if `op2` is a register and `0x7?` if `op2` is an immediate value. The opcode is constructed by a bitwise or of the two values. Continuing this example, the opcode `0x60` is for a `mov` instruction with a register as `op2`, e.g., `mov` `r0`, `r4.` The opcode `0x70` is for a `mov` instruction with an immediate as `op2`, e.g., `mov` `r0,` `#4`
+The `opcd` column can be used to construct the 8-bit instruction opcode, which is shown in Figure ISA-13. For the `add` instruction, the `0x50` is its opcode. For the `mov` instruction, the `0x?0` is the bottom four bits of the opcode. The upper four bits are dependent upon `op2`, which can be a register (e.g., `mov r0, r5`) or an immediate (e.g., `mov r0, #4`). The upper four bits are `0x6?` if `op2` is a register and `0x7?` if `op2` is an immediate value. The opcode is constructed by a bitwise or of the two values. Continuing this example, the opcode `0x60` is for a `mov` instruction with a register as `op2`, e.g., `mov r0, r4.` The opcode `0x70` is for a `mov` instruction with an immediate as `op2`, e.g., `mov r0, 4`
 
 ## Charm Registers
 

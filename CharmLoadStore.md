@@ -18,19 +18,19 @@ The instructions can specify an address by (1) placing it directly in the instru
 
 The load and store instructions can use a base register for the address operand. A base register points to the base address of the four bytes of memory. For example to load a register, `r0`, with the contents of memory locations `0x40`, `0x41`, `0x42`, and `0x43`, you place the base address `0x40` in a register, for example `r5`, and the instruction `ldr` `r0,[r5]`, loads `r0` with the contents of memory locations `0x40`, `0x41`, `0x42`, and `0x43`. Similarly `str` r`0,[r5]` stores the contents of `r0` to memory locations `0x40`, `0x41`, `0x42`, and `0x43`. There are several options when using base register addressing modes.
 
-* Immediate Offset - `ldr` `r0,[r5, #4]`, adds 4 to the value in `r5` to create the address. The immediate offset is a 16-bit twos-complement value.
-* Register Offset - `ldr` `r0,[r5, r6]`, adds `r6` to `r5` to create the address
-* Register Offset Shift - `ldr` `r0,[r5, r6, 2]`, shifts the value in `r6` two bits left and then adds the result to `r5` to create the address
-* Pre Increment Immediate - `ldr` `r0,[r5, #4]!`, adds 4 to the value in `r5`, updates `r5` to this sum, uses r5 to create the address.
-* Pre Increment Register - `ldr` `r0,[r5, r6]!`, adds `r6` to `r5` , updates `r5` to this sum, uses `r5` to create the address
-* Post Increment Immediate - `ldr` `r0,[r5], #4`, uses `r5` to create the address, adds 4 to the value in `r5`, updates `r5` to this sum.
-* Post Increment Register - `ldr` `r0,[r5], r6`, uses `r5` to create the address, adds `r6` to the value in `r5`, updates `r5` to this sum.
+* Immediate Offset - `ldr r0, [r5, #4]`, adds 4 to the value in `r5` to create the address. The immediate offset is a 16-bit twos-complement value.
+* Register Offset - `ldr r0, [r5, r6]`, adds `r6` to `r5` to create the address
+* Register Offset Shift - `ldr r0, [r5, r6, 2]`, shifts the value in `r6` two bits left and then adds the result to `r5` to create the address
+* Pre Increment Immediate - `ldr r0, [r5, #4]!`, adds 4 to the value in `r5`, updates `r5` to this sum, uses r5 to create the address.
+* Pre Increment Register - `ldr r0, [r5, r6]!`, adds `r6` to `r5` , updates `r5` to this sum, uses `r5` to create the address
+* Post Increment Immediate - `ldr r0, [r5], #4`, uses `r5` to create the address, adds 4 to the value in `r5`, updates `r5` to this sum.
+* Post Increment Register - `ldr r0, [r5], r6`, uses `r5` to create the address, adds `r6` to the value in `r5`, updates `r5` to this sum.
 
 The immediate offset address mode can be used with register `r15` to create PC relative addressing. For example, if the PC contains the value `0x210`, the instruction
 
-`ldr` `r0, [r15, -16]` 
+`ldr r0, [r15, -16]` 
 
-Loads the contents of memory locations `0x200`, `0x201`, `0x202`, and `0x203` into `r0`. PC relative loads and stores allows code to be relocated in memory without re-assembling. If the variable `a` is defined, the Charm assembler, `chasm`, generates PC relative loads/stores for the following style of programming: `ldr` `r5,` `!a`
+Loads the contents of memory locations `0x200`, `0x201`, `0x202`, and `0x203` into `r0`. PC relative loads and stores allows code to be relocated in memory without re-assembling. If the variable `a` is defined, the Charm assembler, `chasm`, generates PC relative loads/stores for the following style of programming: `ldr r5, !a`
 
 ### Base Register Good Uses
 
@@ -38,7 +38,7 @@ The use of base registers are required to create a function stack and for Charm 
 
 Register 13 (`r13` or `sp`) is designated the stack pointer. A function stack is allocated by the function entry sequence (see Section **Assembly Programming Stacks**) by subtracting the number of bytes required for the function from the `sp`. All of the function’s local variables are on the stack, and they are referenced as offsets from `r13`. 
 
-A 32-bit address accesses four gigabytes of memory. For example, the instruction, `ldr` `r0,#0xfffffff0`, cannot fit into a 32-bit instruction because the address is 32-bits and you need room in the instruction for the `ldr` opcode on the destination register. The use of a base register solves this problem. When using a base register as an addressing mode, instruction formats allow adding and subtracting values from the base address to create the memory address that is accessed. The Charm programs we write are small. We do not need to access 4GB of memory; however, we do need base registers for iterating through arrays and creating function stacks.
+A 32-bit address accesses four gigabytes of memory. For example, the instruction, `ldr r0, #0xfffffff0`, cannot fit into a 32-bit instruction because the address is 32-bits and you need room in the instruction for the `ldr` opcode on the destination register. The use of a base register solves this problem. When using a base register as an addressing mode, instruction formats allow adding and subtracting values from the base address to create the memory address that is accessed. The Charm programs we write are small. We do not need to access 4GB of memory; however, we do need base registers for iterating through arrays and creating function stacks.
 
 ### Counting Memory Accesses
 
@@ -90,9 +90,9 @@ Charm Assembly					C Equivalent
 
 
 ```
-registers r0, r5					int r0, *r5;
-ldr r0,[r5]						r0 = *r5;
-str r0,[r5]						*r5 = r0;
+registers r0, r5				int r0, *r5;
+ldr r0,[r5]					r0 = *r5;
+str r0,[r5]					*r5 = r0;
 ldr r0,[r5,#4]					r0 = r5[1]; or r0 = *(r5+1);
 ldr r0,[r5,#4]!					r0 = *(++r5) // pre-index
 ldr r0,[r5],#4					r0 = *(r5++) // post-index

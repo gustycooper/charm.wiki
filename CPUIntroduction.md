@@ -6,7 +6,7 @@ A CPU is the heart of a computer. A **computer** _is_ _a machine that stores and
 
 1. **fetch** an instruction from a specific memory address X. Increment memory address X to the next instruction address
 2. **decode** the instruction to determine what the instruction is
-3. **execute **the instruction 
+3. **execute** the instruction 
 
 The CPU consists of various **_registers_** and an **_Arithmetic Logic Unit_** (**_ALU_**)[^1]. The CPU is connected to main memory via address, data, and control buses. Figure ISA-1 shows CPU, registers, ALU, main memory, and buses. Registers are like small, superfast main memory locations. For example, one register may hold 32-bits of information or 64-bits of information. A 32-bit architecture has 32-bit registers and a 64-bit architecture has 64-bit registers. CPU **_load_** **_instructions_** move data from memory into registers and CPU **_store_** **_instructions_** move data from registers into memory. CPU **_arithmetic and logic_** instructions manipulate information by routing registers through the ALU. The ALU performs elementary school arithmetic operations (add, subtract, multiply, divide), logical bit operations (bitwise versions of logical and, or, and xor), and shift operations. The results of arithmetic and logic operations are placed back into a register. A RISC CPU manipulates information using a three step sequence.
 
@@ -36,7 +36,7 @@ The CPU has several specialized registers. Two specialized registers are the **_
 2. **Fetch** the instruction (pointed to by pc) and place it in the instruction register in the CPU.
 3. Increment the pc to point to the next sequential instruction.  For the ISAs defined by Charm, ARM A32 and ARM A64, the pc is incremented by 4 since each instruction is 4-bytes long.
 4. **Decode** the instruction. This step examines the instruction fetched into the instruction register, and determines what the instruction is. See next step for example instructions. 
-5. **Execute** the instruction.  Example instructions**.**
+5. **Execute** the instruction.  Example instructions:
     1. Load a register with the contents of some memory address.
     2. Store a register to some memory address.
     3. Add two registers and place the result in another register - these types of instructions route the registers through the ALU to accomplish the operation.
@@ -68,10 +68,8 @@ Charm is a 32-bit ISA. Charms registers and addresses are 32-bits. The load and 
 
 #### Figure ISA-3. State Machine and Assembly Instructions
 
-
 <!-- Footnotes themselves at the bottom. -->
 ## Notes
 
-[^1]:
-     CPU’s can also contain other elements such as cache, memory management units, and floating point units
+[^1]: CPU’s can also contain other elements such as cache, memory management units, and floating point units
 

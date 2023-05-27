@@ -14,12 +14,12 @@ Traditional While Loop			While Loop with Labels and Gotos
 
 ```
 int sum = 0, i = 1, bounds 11;       int sum = 0, i = 1, bounds 11;
-while (i < bounds) {			whileloop:
-  sum += i;					if (i >= bounds) goto endwhile;
-  i++;						sum += i;
-}						goto whileloop;
-        			endwhile:
-int finalanswer = sum;			int finalanswer = sum;
+while (i < bounds) {		     whileloop:
+  sum += i;			     if (i >= bounds) goto endwhile;
+  i++;					sum += i;
+}					goto whileloop;
+        			     endwhile:
+int finalanswer = sum;		     int finalanswer = sum;
 ```
 
 ### Charm Assembly Code - While Loop - Sum of 1 to N

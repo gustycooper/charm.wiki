@@ -12,20 +12,20 @@ A `chasm` program is a text file with a sequence of lines. By convention, assemb
 
 
 * `.text` directive - informs `chasm` that lines following are code. `chemu` sets `r15` to the address on the last `.text` directive processed in the `.s` file, which becomes the entry point of your program.
-    * `.text` `address` - Marks a text section with an address, where `address` is a positive chasm number. Subsequent assembly instruction lines are located at `address`, `address+4`, `address+8` and so on.
+    * `.text address` - Marks a text section with an address, where `address` is a positive chasm number. Subsequent assembly instruction lines are located at `address`, `address+4`, `address+8` and so on.
     * `.text` - Marks a text section without an address. The address from the previous section is continued.
     * The lines following a `.text` directive typically contain Charm instructions and `.label` directives, which comprise your program.
     * `chasm` translates the Charm instructions into their corresponding binary into the resulting `.o` file. When `chemu` loads the `.o` file, the code is placed into the addresses defined on `.text` directives.
 * `.data` directive - informs `chasm` that lines following are static data.
-    * `.data` `address` - Marks a data section with an address, where `address` is a positive chasm number. Subsequent lines with data are located at `address`, `address+4`, `address+8` and so on.
+    * `.data address` - Marks a data section with an address, where `address` is a positive chasm number. Subsequent lines with data are located at `address`, `address+4`, `address+8` and so on.
     * `.data` - Marks a data section without an address. The address from the previous section is continued.
     * The lines following a `.data` directive typically contain Charm numbers, `.label` directives, and `.string` directives, which comprise the static data of your program.
     * `chasm` translates the Charm numbers and strings into their corresponding binary into the resulting `.o` file. When `chemu` loads the `.o` file, the data is placed into the addresses defined on `.data` directives.
-* `.stack` `address` directive - informs `chasm` that the stack pointer (`sp`, `r13`) is to be initialized with `address`, where `address` is a positive `chasm` number. `chasm` translates the `.stack` information into the resulting `.o` file such that `chemu` sets `r13` to `address` when a program is loaded into memory.
-* `.label` `identifier` directive - Defines a chasm identifier that can be used on load, store, branch, and `mva` instructions. The address of the line following the `.label` directive is associated with the identifier provided on the `.label` directive. The `identifier`s defined with `.labe`l are global. The identifier and its address are part of the `chasm` output file. These symbols are recognized by `chemu`. You can use them as addresses on the `chemu` commands `d`, `db`, `l`, and `m`. The `chemu` command `y` shows all symbols.
+* `.stack address` directive - informs `chasm` that the stack pointer (`sp`, `r13`) is to be initialized with `address`, where `address` is a positive `chasm` number. `chasm` translates the `.stack` information into the resulting `.o` file such that `chemu` sets `r13` to `address` when a program is loaded into memory.
+* `.label identifier` directive - Defines a chasm identifier that can be used on load, store, branch, and `mva` instructions. The address of the line following the `.label` directive is associated with the identifier provided on the `.label` directive. The `identifier`s defined with `.labe`l are global. The identifier and its address are part of the `chasm` output file. These symbols are recognized by `chemu`. You can use them as addresses on the `chemu` commands `d`, `db`, `l`, and `m`. The `chemu` command `y` shows all symbols.
 * Alternative ways to create identifiers. Identifiers are used for variables, arrays, structures, functions, and destination labels for branches. You can use the .label directive for all variables, arrays, structures, functions, and destination labels. You can alternatively use directives that may make your assembly code more readable. There is no difference in these alternatives other than what you read. The alternative directives are `.variable`, `.array`, `.structure`, `.pointer`, `.float`, and `.function`
-* `.local` `identifier` directive - Defines a chasm identifier that can be used on load, store, branch, and `mva` instructions. The address of the line following the `.local` directive is associated with the identifier provided on the `.local` directive. The `identifier`s defined with `.local` are local. The identifier and its address are not part of the `chasm` output file. 
-* `.extern` `identifier` directive - Defines a chasm identifier that is external to the .s file. The `identifier` can be used on load, store, branch, and `mva` instructions. The `identifier` is defined in another .s file using a `.label` directive. When the `.o` file referencing `identifier` is linked with the `.o` file defining `identifier`, the correct address is placed in the resulting `a_out.o` file.
+* `.local identifier` directive - Defines a chasm identifier that can be used on load, store, branch, and `mva` instructions. The address of the line following the `.local` directive is associated with the identifier provided on the `.local` directive. The `identifier`s defined with `.local` are local. The identifier and its address are not part of the `chasm` output file. 
+* `.extern identifier` directive - Defines a chasm identifier that is external to the .s file. The `identifier` can be used on load, store, branch, and `mva` instructions. The `identifier` is defined in another .s file using a `.label` directive. When the `.o` file referencing `identifier` is linked with the `.o` file defining `identifier`, the correct address is placed in the resulting `a_out.o` file.
 * `.string //This is a string` - Defines a chasm string. The ASCII characters are generated in the resulting code. Blanks at the end of the string and in front of the `\n` on the line are included in the string. Generated strings in the code are null terminated and allocated a multiple of four bytes. For example the string `Gusty` is allocated 8 bytes, the last three bytes are null. The string `four` is allocated 8 bytes - 4 bytes for the letters `f` `o` `u` `r`, 1 byte for null termination, and 3 bytes for a multiple of 4.  \
  \
 The directive `.string` is not the ideal way to implement strings, but it was easy to add to `chasm`. In the future, I may replace the `.string` directive with double quoted `"strings"` that are used in most programming languages.
@@ -50,7 +50,7 @@ The directive `.string` is not the ideal way to implement strings, but it was ea
 `Column: 0123456789`
 
     ```
-            #include filename
+    #include filename
     ```
 
 

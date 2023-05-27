@@ -39,7 +39,7 @@ SAMPLE INVOCATIONS
 
 ## Charm Objects
 
-Chasm and Chlinker generate Charm .o files. Chemu reads Charm .o files so that the programmer can execute them. Invoking `chibicc` `-c` `file.c` generates both a `file.s` and a `file.o` so it appears as if `chibicc` generates a `.o`; however, `chibicc` generates a `.s` and runs `chasm` to generate the `.o`. 
+Chasm and Chlinker generate Charm .o files. Chemu reads Charm .o files so that the programmer can execute them. Invoking `chibicc -c file.c` generates both a `file.s` and a `file.o` so it appears as if `chibicc` generates a `.o`; however, `chibicc` generates a `.s` and runs `chasm` to generate the `.o`. 
 
 The Charm `.o` file consists of a sequence of lines, where each line is one of the following.
 

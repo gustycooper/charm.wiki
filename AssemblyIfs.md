@@ -22,7 +22,7 @@ if (a <= b)				if (a > b)
 else					else_part:
    b += a;				   b += a;
 					end_if:
-int c = a + b;			int c = a + b;
+int c = a + b;				int c = a + b;
 ```
 #### Figure ISA-16. C Code of if-then-else Statement
 

@@ -2,7 +2,7 @@
 
 ## Load/Store, Assignment, Arithmetic, Charm, and RISC
 
-Assignment statements are fundamental to programming. The basic format of an assignment statement is C is `&lt;variable>` `=` `&lt;expression>;` An assignment statement has a left and right side. The right side uses the values of constants and variables. The left side uses the address of a variable - this means the result of the expression is placed into the address of the variable. Suppose the integer variables `x` and `y` are located at addresses `0x100` and `0x104`. Also suppose the variable `y` contains the value `10`. Now consider the following simple assignment statement.
+Assignment statements are fundamental to programming. The basic format of an assignment statement is C is `<variable> = <expression>;` An assignment statement has a left and right side. The right side uses the values of constants and variables. The left side uses the address of a variable - this means the result of the expression is placed into the address of the variable. Suppose the integer variables `x` and `y` are located at addresses `0x100` and `0x104`. Also suppose the variable `y` contains the value `10`. Now consider the following simple assignment statement.
 
 ```
 x = y;

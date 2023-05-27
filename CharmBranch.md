@@ -8,11 +8,11 @@ Figure ISA-10 shows code with an unconditional branch instruction (`bal`) and a 
 
 ```
 loop:
-0x100 add r0,r0,#1				while (1) {
+0x100 add r0,r0,#1			while (1) {
 0x104 cmp r0,#5				    r0++;
 0x108 ble skip				    if (r0 > 5)
-0x10C add r0,r0,#1				        r0++;
-Skip:						}
+0x10C add r0,r0,#1			        r0++;
+Skip:					}
 0x110 mov r10,r0
 0x114 bal loop
 ```
@@ -21,7 +21,7 @@ Skip:						}
 
 ### Conditional Branches and the cpsr
 
-Charm conditional branches are based upon the `Z` and `N` bits in the `cpsr`, which needs some explanation. For example, when you compare two registers (`cmp` `r0,` `r2`), `r2` is subtracted from `r0`. If the result is 0 the `Z` bit is set and the `N` bit is reset. If the result is positive, the `Z` bit and `N` bit are reset. If the result is negative, the `Z` bit is reset and the `N` bit is set. The description using the `Z` and `N` bits matches your intuition of the branch mnemonic. For example, `beq` is branch on equal, `bne` is branch on not equal, `blt` is branch on less than, `ble` is branch on less than or equal, `bgt` is branch on greater than, and `bge` is branch on greater than or equal. `bal` is a branch always.
+Charm conditional branches are based upon the `Z` and `N` bits in the `cpsr`, which needs some explanation. For example, when you compare two registers (`cmp r0, r2`), `r2` is subtracted from `r0`. If the result is 0 the `Z` bit is set and the `N` bit is reset. If the result is positive, the `Z` bit and `N` bit are reset. If the result is negative, the `Z` bit is reset and the `N` bit is set. The description using the `Z` and `N` bits matches your intuition of the branch mnemonic. For example, `beq` is branch on equal, `bne` is branch on not equal, `blt` is branch on less than, `ble` is branch on less than or equal, `bgt` is branch on greater than, and `bge` is branch on greater than or equal. `bal` is a branch always.
 
 ### Branch for a Function Call
 
@@ -57,7 +57,7 @@ The `blr` instruction is used for function calls, and it is described in detail 
 
 ### PC Relative Branches
 
-Consider the following Chasm code to see the difference between `bal` `loop` and `bal` `!loop`
+Consider the following Chasm code to see the difference between `bal loop` and `bal !loop`
 
 ```
 .label loop
@@ -65,4 +65,4 @@ Consider the following Chasm code to see the difference between `bal` `loop` and
 0x204 bal loop    // Branch to an addr	0x80000200 dest is 0x200
 0x208 bal !loop   // Branch to pc relative	0x90fffff8 dest is pc - 8
 ```
-The bottom 24 bits of `bal` `loop` is a 24-bit address, which is `0x200` in this example. The bottom 24 bits of `bal` `!loop` is a 24-bit two’s complement number. The `0xfffff8` is -8, which is added to the current value of the PC, which is `0x208` in this example, to create the destination address of `0x200`. The Charm assembly programming we do uses the `bal` `loop` format.
+The bottom 24 bits of `bal loop` is a 24-bit address, which is `0x200` in this example. The bottom 24 bits of `bal` `!loop` is a 24-bit two’s complement number. The `0xfffff8` is -8, which is added to the current value of the PC, which is `0x208` in this example, to create the destination address of `0x200`. The Charm assembly programming we do uses the `bal` `loop` format.

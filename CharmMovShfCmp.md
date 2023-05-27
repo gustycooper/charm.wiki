@@ -4,11 +4,11 @@ Move, shift, compare, and convert instructions manipulate information in registe
 
 ### Move Instructions
 
-`mov` instructions do not create new information from existing information. `mov` instructions simply move information from one register to another or move a immediate value contained in the instruction to a register. For example `mov` `r3,` `r7` moves the contents of register 7 to register 3, and `mov` `r5,` `10` moves the immediate value 10 to register 5.
+`mov` instructions do not create new information from existing information. `mov` instructions simply move information from one register to another or move a immediate value contained in the instruction to a register. For example `mov r3, r7` moves the contents of register 7 to register 3, and `mov r5, 10` moves the immediate value 10 to register 5.
 
 ### Shift Instructions
 
-Shift instructions (`shf`, `sha`, `rot`) create new information from existing information by shifting the contents of a register either to the left or to the right. A Charm shift instruction is like C’s `<&lt;` and `>>` operators. Shifting a register N bits to the left is the same as multiplying the value in the register by 2<sup>N</sup>. Shifting a register N bits to the right is the same as performing an integer divide by 2<sup>N</sup>. There are two shift instructions and a rotate instruction. The instructions have two operands - a register to shift and a shift count. A negative shift count shifts right and a positive shift count shifts left. A logical shift propagates zeros. For example, if register 7 contains a -1 (`0xffffffff` ), a `shf` `r7,` `-4` results in `0x0fffffff` in `r7` and a `shf` `r7,` `4` results in `0xfffffff0` in `r7`. An arithmetic shift propagates the most significant bit when shifting right and the least significant bit when shifting left. For example, if register 7 contains `0xffff0000`, a `sha` `r7,` `-4` results in `0xfffff000` in r7. For example if register 7 contains 1, a `sha` `r7,` `4` results in `0x1f` in `r7`. A rotate instruction circles the bits of a register. For example, if register 7 contains `0xf000ffff`, `rot` `r7,` -`4` results in `0xff000fff` in `r7`. And a `rot` `r7,` `4` results in `0x000fffff` in `r7`
+Shift instructions (`shf`, `sha`, `rot`) create new information from existing information by shifting the contents of a register either to the left or to the right. A Charm shift instruction is like C’s `<<` and `>>` operators. Shifting a register N bits to the left is the same as multiplying the value in the register by 2<sup>N</sup>. Shifting a register N bits to the right is the same as performing an integer divide by 2<sup>N</sup>. There are two shift instructions and a rotate instruction. The instructions have two operands - a register to shift and a shift count. A negative shift count shifts right and a positive shift count shifts left. A logical shift propagates zeros. For example, if register 7 contains a -1 (`0xffffffff` ), a `shf r7, -4` results in `0x0fffffff` in `r7` and a `shf` `r7,` `4` results in `0xfffffff0` in `r7`. An arithmetic shift propagates the most significant bit when shifting right and the least significant bit when shifting left. For example, if register 7 contains `0xffff0000`, a `sha r7, -4` results in `0xfffff000` in r7. For example if register 7 contains 1, a `sha r7, 4` results in `0x1f` in `r7`. A rotate instruction circles the bits of a register. For example, if register 7 contains `0xf000ffff`, `rot r7, -4` results in `0xff000fff` in `r7`. And a `rot r7, 4` results in `0x000fffff` in `r7`
 
 Shift instructions could have been included with arithmetic and logic instructions, but they are grouped here because they have two operands.
 
@@ -62,7 +62,6 @@ Executing Charm move, shift, compare, and convert instructions requires the CPU 
 * `0x?a: itf rd, op2		Convert integer op2 to floating point in rd.`
 * `0x?b: cmf rd, op2		Compare floating point values.`
 
-
 ```
    op2 can be 
     opcd: op2 value		op2 semantics
@@ -73,4 +72,3 @@ Executing Charm move, shift, compare, and convert instructions requires the CPU 
 * <code>0x8?: <em>imm<sub>20</sub>_ 			`20-bit 2’s complement number in _imm<sub>20</sub>_ except for `mva`
 
 #### Figure ISA-8. Charm Move, Compare, and Shift Instructions
-

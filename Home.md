@@ -55,24 +55,24 @@ Charm is organized into a collection of directories.
 * [chlink](https://github.com/gustycooper/charm/tree/main/chlink) - contains the source code for the Charm linker.
 
 # Installing Charm
-When you clone the `cpsc305` git repository, you get several subdirectories under the `cpsc305` top level directory. The Charm tools are in the subdirectory `charm`, which has several subdirectories: `chasm`, `chemu`, and `chibicc`. The subdirectories `chasm`, `chemu`, and `chibicc` contain source code and makefiles for `chasm`, `chemu`, and `chibicc`. The makefiles build the `chasm`, `chemu`, and `chibicc` executable programs. Chasm has one executable - `chasm`. Chemu has two executables - `chemun` and `chemut`. `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Most likely, `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. 
+When you clone the `charm` git repository, you get several subdirectories under the `charm` top level directory. The Charm tools are in the subdirectories: `chasm`, `chemu`, `chibicc`, `chlink', `charmos`, and `samplecode`. The subdirectories `chasm`, `chemu`, `chibicc`, and `chlink` contain source code and makefiles for `chasm`, `chemu`, `chibicc`, and `chlink`. The makefiles build the `chasm`, `chemu`, and `chibicc`, and `chlink` executable programs. Chasm has one executable - `chasm`. Chemu has three executables. Two of the Chemu executables - `chemun` and `chemut` - are Linux programs` . `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Maybe , `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. The third Cheum executable is a Flask webserver with HTML that provides a broswer-based interface. 
 
 You will execute the Charm tools by entering them as commands in a Linux terminal window, just like you enter `ls`, `cd`, `cp`, `pwd`, etc. You must create the Charm executable programs, place the Charm programs in a local `bin` directory and update your the `PATH` environment variable. The followings steps provide details.
 
-1. `cd` to your home directory (or ~ (squiggle) directory) and create a bin directory. \
+1. `cd` to your home directory (or ~ (squiggle) directory) and create a bin directory.
 ```
 % cd
 % mkdir bin
 ```
 
-2. `% cd` to your `cpsc305/charm/chasm`, make `chasm`, and copy to your `~/bin`. \
+2. `% cd` to your `cpsc305/charm/chasm`, make `chasm`, and copy to your `~/bin`.
 ```
 % cd to your cpsc305/charm/chasm
 % make
 % cp chasm ~/bin
 ```
 
-3. `% cd ../chemu`, make `chemu` executables, and copy to your `~/bin` \
+3. `% cd ../chemu`, make `chemu` executables, and copy to your `~/bin`.
 ```
 % cd ../chemu
 % make
@@ -80,21 +80,21 @@ You will execute the Charm tools by entering them as commands in a Linux termina
 % cp chemun ~/bin
 ```
 
-4. `% cd ../chibicc`, make `chibicc` executable, and copy to your `~/bin` \
+4. `% cd ../chibicc`, make `chibicc` executable, and copy to your `~/bin`.
 ```
 % cd ../chibicc
 % make
 % cp chibicc ~/bin
 ```
 
-5. `% cd ../chlink`, make `chlink` executable, and copy to your `~/bin` \
+5. `% cd ../chlink`, make `chlink` executable, and copy to your `~/bin`.
 ```
 % cd ../chlink
 % make
 % cp chlinker ~/bin
 ```
 
-6. Update the `PATH` variable in your `.bash_profile` to contain your `~/bin` directory. The `.bash_profile` is located in your `~` (or home directory). If your `~` directory does not have a `.bash_profile`, create one. \
+6. Update the `PATH` variable in your `.bash_profile` to contain your `~/bin` directory. The `.bash_profile` is located in your `~` (or home directory). If your `~` directory does not have a `.bash_profile`, create one.
 ```
 % cd
 % vim .bash_profile  - mine is .zprofile, add the following lines
@@ -104,7 +104,7 @@ export PATH
 
     Note `/Users/gusty` is my `~/bin` directory. Update `/Users/gusty` to match your `~/bin` directory. It may be `/usr/your_name`.
 
-7. Execute your `.bash_profile` to enable your updated `PATH` variable. You initially do this. Subsequently, your `bash_profile` will be executed when you login. \
+7. Execute your `.bash_profile` to enable your updated `PATH` variable. You initially do this. Subsequently, your `bash_profile` will be executed when you login.
 `% source ~/.bash_profile`
 
 After successfully completing the previous steps, you can enter `chasm`, `chemun`, `chemut`, and `chibicc` and your shell will execute them in your `~/bin` directory, just like it executes `ls`, `cat`, `gcc`, etc. from a `bin` directory.

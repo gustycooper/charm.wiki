@@ -20,7 +20,7 @@ When you load a program in Chemu without options or with `-o` option, Chemu begi
 
 ### Calling os.s Services
 
-os.s services are performed in kernel mode. User programs must execute a `ker` instruction to transition from use mode to kernel mode in order to “call” a `os.s` service. After `os.s` has performed its service, `os.s` returns to user mode and the calling function. At this time `os.s` provides `printf` and `scanf` services. The implementation of `scanf` is still in beta - it has not been robustly tested. There are two ways to access os.s services. 
+os.s services are performed in kernel mode. User programs must execute a `ker` instruction to transition from use mode to kernel mode in order to “call” a `os.s` service. After `os.s` has performed its service, `os.s` returns to user mode and the calling function. At this time `os.s` provides `printf` and `scanf` services. The format string must be <= 80 characters. The implementation of `scanf` is still in beta - it has not been robustly tested. There are two ways to access os.s services. 
 
 1. Issue a `ker` instruction with the proper value and register contents.
 2. Call the functions, `printf` and `scanf` with the program register contents.

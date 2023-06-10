@@ -54,6 +54,27 @@ The Python code in the function defined beneath the `@app.route` definition cont
 
 The code in `chemupython.c` consists of two components - interface functions from the original `chemu.c` and Python C modules. The `chemupython`.c file is used to create a Python module that can be imported into `.py` files. The first half of `chemupython.c` contains global variables and several interface functions from the original `chemu.c` file. These interface functions call functions in the various `.c` files from Chemu. The functions in the bottom half of `chemupython.c` are exposed to Python’s module system, which then allows `chemuw.py` to call these C functions. These C functions use structs, data types, and functions defined in `Python.h` (a header file that comes with Python) in order to supply the Flask server with information about the emulator’s state. Most importantly, the bottom half C code calls the upper half Chemu interface functions to communicate with the emulator. The bottom half C code keeps track of which portions of the emulator’s state changed after the last command was executed. That information is then sent to the user’s web browser, first by encapsulating the information in Python objects, and then as JSON which is sent to the user’s browser.
 
+The chemupython.c file has two static structures that connect the C and Python. `chemuMethods` is an array of methods in `chemupython.c` that `chemuw.py` calls. `chemuModule` defines the C code into a Python module. You will notice that `chemuMethods` maps the name `init` to `method_init`, and that `chemuModule` defines the module name to be `chemu`. This allows `chemuw.py` to call the function `chemu.init`, which actually calls the function `method_init`.
+
+```
+// Null-terminated array of methods available in the module
+static PyMethodDef chemuMethods[] = {
+    {"init", method_init, METH_VARARGS, "Initializes Chemu"},
+    {"do", method_do, METH_VARARGS, "Runs a command within Chemu"},
+    {"reset", method_reset, METH_VARARGS, "Resets the emulator"},
+    {NULL, NULL, 0, NULL}
+};
+
+// Module struct pointing to chemuMethods
+static struct PyModuleDef chemuModule = {
+    PyModuleDef_HEAD_INIT,
+    "chemu",
+    "Python interface for Chemu",
+    -1,
+    chemuMethods
+};
+```
+
 ### Sample Code for chemuw.py and chemupython.c
 
 This section describes how the `charmweb` Flask web server communicates with the Chemu emulator. The user issues Chemu emulator commands to control execution of a program. For example, the user loads a program, changes values of registers, changes values of memory, sets breakpoints, steps instructions, and runs. The Chemu file `command.c` processes these commands, running the program and updating the emulator’s state. The function `do_cmd` is called to execute a command. \

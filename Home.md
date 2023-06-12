@@ -55,6 +55,9 @@ Charm is organized into a collection of directories.
 * [chlink](https://github.com/gustycooper/charm/tree/main/chlink) - contains the source code for the Charm linker.
 
 # Installing Charm
+Installing Charm consists of several steps - cloning the Charm GitHub repo, installing the Charm Linux Tools, and installing Charmweb.
+
+## Clone the Charm GitHub Repo
 Clone the charm repository by entered the following commands. `cd` to your local directory in which to clone Charm.
 ```
 % git clone https://github.com/gustycooper/charm.git
@@ -62,6 +65,7 @@ Clone the charm repository by entered the following commands. `cd` to your local
 
 After cloning the `charm` git repository, you have the `charm` toplevel directory and several subdirectories. The Charm tools are in the subdirectories: `chasm`, `chemu`, `chibicc`, `chlink`, `charmos`, and `samplecode`. The subdirectories `chasm`, `chemu/src`, `chibicc`, and `chlink` contain source code and makefiles for `chasm`, `chemu`, `chibicc`, and `chlink`. The makefiles build the `chasm`, `chemu`, and `chibicc`, and `chlink` executable programs. Chasm has one executable - `chasm`. Chemu has three executables. Two of the Chemu executables - `chemun` and `chemut` - are Linux programs` . `chemun` is an `ncurses` emulator. `ncurses` provides a quasi GUI interface to `chemu`. Maybe , `chemun` will be your `chemu` of choice. `chemut` is a terminal emulator. As you enter commands in `chemut`, the information scrolls in a terminal window. Chibicc has one executable - `chibicc`. The third Chemu executable is a Flask webserver with HTML that provides a broswer-based interface the the emulator `chemu`. 
 
+## Installing the Charm Linux Tools
 You will execute the Charm tools by entering them as commands in a Linux terminal window, just like you enter `ls`, `cd`, `cp`, `pwd`, etc. You must create the Charm executable programs, place the Charm programs in a local `bin` directory and update your the `PATH` environment variable. The followings steps provide details. Steps 1 through 7 establish the Linux / MacOS Charm exectables.
 
 1. `cd` to your home directory (or ~ (squiggle) directory) and create a bin directory.
@@ -112,9 +116,11 @@ export PATH
 7. Execute your `.bash_profile` to enable your updated `PATH` variable. You initially do this. Subsequently, your `bash_profile` will be executed when you login.
 `% source ~/.bash_profile`
 
-After successfully completing the previous steps, you can enter `chasm`, `chemun`, `chemut`, and `chibicc` and your shell will execute them in your `~/bin` directory, just like it executes `ls`, `cat`, `gcc`, etc. from a `bin` directory.
+## Running the Charm Linux Tools
+After successfully completing steps 1 through 7, you can enter `chasm`, `chemun`, `chemut`, and `chibicc` and your shell will execute them in your `~/bin` directory, just like it executes `ls`, `cat`, `gcc`, etc. from a `bin` directory.
 
 If you use a shell other than Bash, you will have to adjust steps 6 and 7. For example, I use `zshell` on my Macs, and I must edit my `.zprofile` file.
+
 
 ## Installing Charmweb
 8. `% cd charm/chemu`

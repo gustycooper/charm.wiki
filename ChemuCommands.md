@@ -75,6 +75,14 @@ The register commands allow you to view and modify the contents of registers.
 * `r` - show all Charm registers. When running `chemun` or `charmweb` the registers are always displayed in the register window so this command does not show new information. When running `chemut`, this command shows all registers and their values.
 * `r 1` - show one Charm register. For example, `r` `1` shows register 1. The number after `r` is the register to show, and it can be 0 to 15. For example, `r` `14` shows register 14. This command is more useful in `chemut` than `chemun` and `charmweb`, where you see all registers in the register window.
 * `r 1 0x10` - modify a Charm register. `r 1 0x10` puts 16 into register 1 (`r1`). The first number after `r` is the register to be modified, and the second number after `r` is the value to put in the register. The register number can be 0 to 15.  The value is a number - decimal (positive or negative) or hexadecimal.
+* `rk` - show the meanings of several Charm kernel registers. The `rk` command displays the kernel register numbers that map to the kernel status register, kernel stack pointer, kernel link register, interrupt status register, interrupt stack pointer, and the interrupt link register. For example, kernel register 1 maps to the kernel status register. The following is displayed by the `rk` command.
+
+```
+r0:cpsr, r1:kpsr, r2:kr13, r3:kr14, r4:irsr, r5:ir13, r6:ir14
+```
+
+* `rk 1` - show the value of a Charm kernel register. For example, `rk 5` shows kernel register 5, which is the interrupt stack pointer. The number after r is the register to show, and it can be 0 to 15. For example, `rk 14` shows kernel register 14.
+* `rk 1 0x10` - modify a Charm kernel register. `rk 1 0x10` puts 16 into kernel register 1 (kr1), which is the kernel status register. The first number after r is the register to be modified, and the second number after r is the value to put in the register. The register number can be 0 to 15.  The value is a number - decimal (positive or negative) or hexadecimal.
 
 The next two register commands generate random numbers and place them into registers. I thought these commands would be useful in generating test cases; however, they are not as useful as I originally thought. The commands exist for now. They may be deprecated in the future.
 
